@@ -210,11 +210,119 @@ body{background:var(--bg);color:#fff;font-family:'Plex Arabic',system-ui,sans-se
 @media (min-width:1400px){
   body[data-view="plan"] .wrap,body[data-view="progress"] .wrap{max-width:1200px}
 }
+
+/* ================= desktop shell: sidebar + wide content ================= */
+.shell{position:relative;z-index:2}
+.side{display:none}
+.side-brand{padding:2px 4px 4px}
+.side-sub{font-size:12px;color:rgba(255,255,255,.5);margin:6px 0 0}
+.side-nav{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.side-nav button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;
+  border-radius:14px;border:1px solid transparent;background:none;color:rgba(255,255,255,.62);
+  cursor:pointer;font:500 14px 'Plex Arabic',sans-serif;text-align:start;transition:background .15s ease,color .15s ease}
+.side-nav button svg{flex:0 0 auto}
+.side-nav button:hover{background:rgba(255,255,255,.055);color:#fff}
+.side-nav button.on{color:#fff;border-color:var(--stroke);
+  background-image:linear-gradient(180deg,var(--top),var(--bottom))}
+.side-nav button:focus-visible{outline:2px solid rgba(157,190,255,.7);outline-offset:2px}
+.side-day{margin:6px 0 0}
+.side-dayname{font-size:15px;font-weight:500;margin:0;color:#fff}
+.side-daymeta{font-size:12px;color:rgba(255,255,255,.62);margin:5px 0 0;line-height:1.4}
+.side-daycount{font-size:11.5px;color:rgba(255,255,255,.5);margin:8px 0 0}
+.side-keys{margin-top:auto;padding-top:18px;border-top:1px solid var(--hairline);
+  font-size:11.5px;color:rgba(255,255,255,.42);line-height:1.9}
+.side-keys p{margin:0}
+#heroCount,#taskCount,.pulse .v,.logrow .n,.subj .num,.dayrow .c{direction:ltr;unicode-bidi:isolate}
+kbd{display:inline-block;min-width:18px;padding:1px 5px;margin-inline-end:2px;text-align:center;
+  border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  font:500 10.5px 'Plex Arabic',sans-serif;color:rgba(255,255,255,.72)}
+
+@media (min-width:1024px){
+  .shell{direction:ltr;display:grid;grid-template-columns:296px minmax(0,1fr);
+    max-width:1720px;margin:0 auto;min-height:100vh}
+  .side{direction:rtl;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;
+    height:100vh;padding:26px 20px 20px;overflow:auto;border-inline-end:1px solid var(--hairline);
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 60%,rgba(255,255,255,.03));
+    backdrop-filter:blur(18px)}
+  body[data-view="today"] .wrap,
+  body[data-view="plan"] .wrap,
+  body[data-view="progress"] .wrap{direction:rtl;max-width:none;margin:0;min-width:0;
+    padding:30px 40px 44px}
+  .topbar{display:none}
+  .bar-tabs{display:none}
+  .foot{text-align:start}
+  .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,.86fr);
+    gap:16px;align-items:start}
+  .cols>.col{min-width:0}
+  .cols>.col>*:last-child{margin-bottom:0}
+  .strip{flex-wrap:wrap;overflow:visible}
+  .display{font-size:38px}
+  .glass{margin-bottom:14px}
+
+  /* the day strip is the phone's day picker; on desktop the sidebar and the plan map do it */
+  #v-today .strip{display:none}
+
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"nav nav" "title action" "kick action" "bar bar";
+    column-gap:32px;align-items:center;padding:22px 26px}
+  .hero .nav{grid-area:nav}
+  .hero .display{grid-area:title;margin:16px 0 0;max-width:22ch}
+  .hero .kicker{grid-area:kick;margin:10px 0 0}
+  .hero .action{grid-area:action;padding-top:0;justify-self:end;align-self:center;gap:16px}
+  .hero .action .count{margin-inline-start:0;font-size:20px}
+  .hero .bar{grid-area:bar;margin-top:20px}
+
+  body[data-view="plan"] .map{max-width:620px;width:100%;margin-inline:auto}
+  body[data-view="plan"] .hero{display:block}
+  .search input{padding:15px 18px;font-size:14.5px}
+}
+@media (min-width:1440px){
+  .shell{grid-template-columns:312px minmax(0,1fr)}
+  body[data-view="today"] .wrap,
+  body[data-view="plan"] .wrap,
+  body[data-view="progress"] .wrap{padding:34px 56px 52px}
+  .cols{grid-template-columns:minmax(0,1.55fr) minmax(360px,.8fr);gap:18px}
+  .display{font-size:42px}
+}
+@media (min-width:1800px){
+  body[data-view="today"] .wrap,
+  body[data-view="plan"] .wrap,
+  body[data-view="progress"] .wrap{padding:40px 72px 60px}
+}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i style="left:calc(22% - 34vw);top:calc(14% - 34vw);width:68vw;height:68vw;background:radial-gradient(circle, rgba(117,151,224,0.620) 0%, rgba(117,151,224,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(86% - 32vw);top:calc(30% - 32vw);width:64vw;height:64vw;background:radial-gradient(circle, rgba(18,58,94,0.460) 0%, rgba(18,58,94,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(52% - 40vw);top:calc(74% - 40vw);width:79vw;height:79vw;background:radial-gradient(circle, rgba(85,109,173,0.460) 0%, rgba(85,109,173,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(12% - 28vw);top:calc(88% - 28vw);width:55vw;height:55vw;background:radial-gradient(circle, rgba(20,52,58,0.460) 0%, rgba(20,52,58,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(92% - 24vw);top:calc(92% - 24vw);width:48vw;height:48vw;background:radial-gradient(circle, rgba(58,32,48,0.460) 0%, rgba(58,32,48,0.150) 55%, rgba(0,0,0,0) 100%)"></i></div>
 <div class="scrim" aria-hidden="true"></div>
+
+<div class="shell">
+
+<aside class="side" aria-label="التنقّل وسياق اليوم">
+  <div class="side-brand">
+    <span class="brand">خطة زيزو</span>
+    <p class="side-sub">خطة المذاكرة · ديسمبر ٢٠٢٦</p>
+  </div>
+
+  <nav class="side-nav" role="tablist" aria-label="الشاشات">
+    <button data-view="today" class="on" role="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg><span>النهاردة</span></button>
+    <button data-view="plan" role="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>الخطة</span></button>
+    <button data-view="progress" role="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>تقدمك</span></button>
+  </nav>
+
+  <section class="glass quiet side-day">
+    <p class="section">اليوم المختار</p>
+    <p class="side-dayname" id="sideDay">—</p>
+    <p class="side-daymeta" id="sideMeta"></p>
+    <div class="bar thin"><i id="sideBar"></i></div>
+    <p class="side-daycount" id="sideCount"></p>
+  </section>
+
+  <div class="side-keys">
+    <p><kbd>←</kbd><kbd>→</kbd> اليوم اللي بعده / اللي فات</p>
+    <p><kbd>/</kbd> بحث &nbsp; <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> الشاشات</p>
+    <p><kbd>T</kbd> ارجع للنهاردة &nbsp; <kbd>Esc</kbd> اقفل البحث</p>
+  </div>
+</aside>
 
 <main class="wrap">
 
@@ -262,6 +370,11 @@ body{background:var(--bg);color:#fff;font-family:'Plex Arabic',system-ui,sans-se
         <section class="glass quiet" id="noteCard" hidden>
           <p class="section">ملاحظة الخطة</p>
           <p class="body" id="noteBody" dir="auto" style="font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.32"></p>
+        </section>
+
+        <section class="glass card" id="upNextCard">
+          <p class="section">بعد كده</p>
+          <div id="upNext"></div>
         </section>
 
         <section class="glass card">
@@ -367,6 +480,8 @@ body{background:var(--bg);color:#fff;font-family:'Plex Arabic',system-ui,sans-se
   <p class="foot" id="foot"></p>
 </main>
 
+</div>
+
 <nav class="bar-tabs" role="tablist" aria-label="تنقّل">
   <button data-view="today" class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg><span>النهاردة</span><i class="dot"></i></button>
   <button data-view="plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>الخطة</span></button>
@@ -448,25 +563,41 @@ const $ = id => document.getElementById(id);
 function showView(name){
   ['today','plan','progress'].forEach(v => { $('v-' + v).hidden = (v !== name); });
   document.body.dataset.view = name;
-  document.querySelectorAll('.bar-tabs button').forEach(b => {
+  document.querySelectorAll('.bar-tabs button, .side-nav button').forEach(b => {
     const on = b.dataset.view === name;
     b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
     const dot = b.querySelector('.dot');
     if (on && !dot){ const d = document.createElement('i'); d.className = 'dot'; b.appendChild(d); }
     if (!on && dot) dot.remove();
   });
   if (name === 'today') renderToday();
+  renderSide();
   if (name === 'plan') renderPlan();
   if (name === 'progress') renderProgress();
   window.scrollTo({top:0, behavior:'auto'});
   try { history.replaceState(null, '', '#' + name); } catch (e) {}
 }
-document.querySelectorAll('.bar-tabs button').forEach(b => {
+document.querySelectorAll('.bar-tabs button, .side-nav button').forEach(b => {
   b.onclick = () => showView(b.dataset.view);
 });
 document.querySelectorAll('[data-view]').forEach(b => {
   if (b.classList.contains('back')) b.onclick = () => showView(b.dataset.view);
 });
+
+/* ---------- the sidebar: where you are, and how far in ---------- */
+function renderSide(){
+  const el = $('sideDay'); if (!el) return;
+  const d = DAYS[dayIndex];
+  const total = d[5].length, done = dayDone(dayIndex);
+  const color = subjectColor(d[3]);
+  el.textContent = d[1] + (dayIndex === TODAY ? ' · النهاردة' : '');
+  $('sideMeta').textContent = (d[3] || ('يوم ' + d[0])) + (d[4] ? ' · ' + d[4] : '');
+  $('sideBar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  $('sideBar').style.background = alpha(color, .92);
+  $('sideCount').textContent = done + ' من ' + total + ' النهاردة · الخطة كلها ' +
+    totalDone() + ' من ' + totalTasks;
+}
 
 /* ---------- today ---------- */
 function renderStrip(){
@@ -555,6 +686,37 @@ function renderToday(){
     row.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); } };
     box.appendChild(row);
   });
+
+  renderSide();
+
+  // the next few days, one tap away
+  const up = $('upNext');
+  if (up){
+    up.innerHTML = '';
+    let shownNext = 0;
+    for (let i = dayIndex + 1; i < DAYS.length && shownNext < 4; i++, shownNext++){
+      const nd = DAYS[i];
+      const ndone = dayDone(i);
+      const row = document.createElement('button');
+      row.className = 'dayrow';
+      const col = document.createElement('div'); col.className = 'col';
+      const name = document.createElement('p'); name.className = 's';
+      name.textContent = nd[1] + (i === TODAY ? ' · النهاردة' : '');
+      const meta = document.createElement('p'); meta.className = 'm';
+      meta.textContent = (nd[3] || ('يوم ' + nd[0])) + (nd[4] ? ' · ' + nd[4] : '');
+      col.appendChild(name); col.appendChild(meta);
+      const c = document.createElement('span'); c.className = 'c';
+      c.textContent = ndone + ' / ' + nd[5].length;
+      c.style.color = alpha(subjectColor(nd[3]), .95);
+      row.appendChild(col); row.appendChild(c);
+      row.onclick = () => { dayIndex = i; save(); renderToday(); };
+      up.appendChild(row);
+    }
+    if (!shownNext){
+      const p2 = document.createElement('p'); p2.className = 'empty';
+      p2.textContent = 'دي آخر يوم في الخطة.'; up.appendChild(p2);
+    }
+  }
 
   const dl = $('dayLinks');
   dl.innerHTML = '';
@@ -816,16 +978,40 @@ $('pill').onclick = () => {
 $('toggleAll').onclick = () => $('pill').click();
 $('q').oninput = renderSearch;
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input,textarea')) return;
+  const t = e.target;
+  const inField = (t && t.closest) ? t.closest('input,textarea,select') : null;
+  if (inField){
+    if (e.key === 'Escape'){ inField.value = ''; if (typeof renderSearch === 'function') renderSearch(); inField.blur(); }
+    return;
+  }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+
+  // move between screens
+  if (k === '1'){ showView('today'); return; }
+  if (k === '2'){ showView('plan'); return; }
+  if (k === '3'){ showView('progress'); return; }
+
+  // search
+  if (k === '/'){ e.preventDefault(); showView('plan'); const q = $('q'); if (q) q.focus(); return; }
+
+  // today
+  if (k === 't' || k === 'T'){ dayIndex = TODAY; save(); showView('today'); return; }
+
+  // days, on the day screen
   if ($('v-today').hidden) return;
-  if (e.key === 'ArrowLeft'){ if (dayIndex < DAYS.length - 1){ dayIndex++; save(); renderToday(); } }
-  if (e.key === 'ArrowRight'){ if (dayIndex > 0){ dayIndex--; save(); renderToday(); } }
-  if (e.key === 't' || e.key === 'T'){ dayIndex = TODAY; save(); renderToday(); }
+  if (k === 'ArrowLeft' || k === 'ArrowDown'){
+    if (dayIndex < DAYS.length - 1){ dayIndex++; save(); renderToday(); e.preventDefault(); }
+  }
+  if (k === 'ArrowRight' || k === 'ArrowUp'){
+    if (dayIndex > 0){ dayIndex--; save(); renderToday(); e.preventDefault(); }
+  }
 });
 
 document.body.dataset.view = 'today';
 const initial = (location.hash || '').replace('#', '');
 showView(['today','plan','progress'].includes(initial) ? initial : 'today');
+renderSide();
 </script>
 </body>
 </html>
