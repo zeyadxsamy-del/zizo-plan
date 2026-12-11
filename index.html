@@ -16,74 +16,67 @@
   --bg:#06070B;
   --pad:16px;
   --gap:12px;
-  --radius:24px;
-  --sheen:radial-gradient(circle at 22% -15%, rgba(255,255,255,.1412), rgba(255,255,255,0) 85%);
   --top:rgba(255,255,255,.1412);
   --bottom:rgba(255,255,255,.0392);
   --stroke:rgba(255,255,255,.22);
   --hairline:rgba(255,255,255,.1216);
+  --sheen:radial-gradient(circle at 22% -15%, rgba(255,255,255,.1412), rgba(255,255,255,0) 85%);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
-body{
-  background:var(--bg);
-  color:#fff;
-  font-family:'Plex Arabic',system-ui,sans-serif;
-  font-weight:400;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-}
-/* ---- the colour behind the glass: the app's drifting mesh, then its scrim ---- */
-.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#05060A,#080A10,#05060A)}
+body{background:var(--bg);color:#fff;font-family:'Plex Arabic',system-ui,sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:linear-gradient(180deg,#05060A,#080A10,#05060A)}
 .aurora i{position:absolute;display:block;border-radius:50%;filter:blur(2px);opacity:.95;
   animation:drift 60s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2.5%,-2%,0)}}
-.scrim{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,12,18,.90),rgba(10,12,18,.80) 52%,rgba(10,12,18,.95))}
+.scrim{position:fixed;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(10,12,18,.90),rgba(10,12,18,.80) 52%,rgba(10,12,18,.95))}
 
-.wrap{position:relative;z-index:2;max-width:460px;margin:0 auto;
+.wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;
   padding:calc(20px + env(safe-area-inset-top)) var(--pad) 112px}
 
-/* ---- glass, exactly as GlassDrawable draws it ---- */
-.glass{position:relative;border-radius:var(--radius);border:1px solid var(--stroke);
+/* glass, exactly as GlassDrawable draws it */
+.glass{position:relative;border-radius:24px;border:1px solid var(--stroke);
   background-color:rgba(0,0,0,var(--dark,0));
   background-image:linear-gradient(180deg,var(--top),var(--bottom));
-  background-clip:padding-box;overflow:hidden}
+  background-clip:padding-box;overflow:hidden;margin-bottom:var(--gap);padding:18px}
 .glass::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   background:var(--sheen)}
-.hero{--radius:28px;--dark:.761;margin-bottom:var(--gap);padding:22px}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(circle at 82% 5%, rgba(157,190,255,.22), rgba(157,190,255,0) 75%)}
-.card{--radius:24px;--dark:.651;margin-bottom:var(--gap);padding:18px}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(circle at 82% 5%, rgba(157,190,255,.077), rgba(157,190,255,0) 75%)}
-.quiet{--radius:20px;--dark:.349;margin-bottom:10px;padding:14px}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(circle at 82% 5%, rgba(157,190,255,calc(.22 * var(--glow,0))), rgba(157,190,255,0) 75%)}
 .glass>*{position:relative;z-index:1}
+.hero{--dark:.761;--glow:1;border-radius:28px;padding:22px}
+.card{--dark:.651;--glow:.35}
+.quiet{--dark:.349;--glow:0;border-radius:20px;padding:14px;margin-bottom:10px}
 
-/* ---- type scale: DISPLAY 34 / TITLE 22 / HEAD 16 / BODY 14 / META 12 / MICRO 10.5 ---- */
+/* type scale: DISPLAY 34 / TITLE 22 / HEAD 16 / BODY 14 / META 12 / MICRO 10.5 */
 .brand{font-size:12px;font-weight:500;color:rgba(157,190,255,.95);letter-spacing:.09em}
 .display{font-size:34px;font-weight:500;line-height:1.18;margin:16px 0 0}
+.display.tight{margin:0}
 .title{font-size:22px;font-weight:500;margin:0}
 .body{font-size:14px;margin:0}
 .meta{font-size:12px;color:rgba(255,255,255,.6);margin:0}
 .section{font-size:11.5px;font-weight:500;color:rgba(157,190,255,.92);letter-spacing:.07em;
   padding-bottom:10px;margin:0}
 
-/* ---- top bar ---- */
-.topbar{display:flex;align-items:center;gap:0;padding:2px 4px 10px}
+/* top bar + headers */
+.topbar{display:flex;align-items:center;padding:2px 4px 10px}
 .topbar .brand{flex:1;min-width:0}
-.circle{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  border-radius:50%;border:1px solid var(--stroke);
-  background-image:linear-gradient(180deg,var(--top),var(--bottom));
-  color:#fff;cursor:pointer;padding:0;margin-inline-start:8px}
-.circle::before{content:none}
+.head{display:flex;align-items:center;padding:0 0 14px}
+.head .back{margin-inline-end:12px}
+.head h2{font-size:17px;font-weight:500;margin:0}
+.circle{flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--stroke);background-image:linear-gradient(180deg,var(--top),var(--bottom));
+  color:#fff;cursor:pointer;padding:0;margin-inline-start:8px;background-color:transparent}
+.circle::before,.circle::after{content:none}
 .circle svg{display:block}
 .circle:active{transform:scale(.94)}
-.c34{width:34px;height:34px}
-.c32{width:32px;height:32px}
-.c30{width:30px;height:30px}
+.c34{width:34px;height:34px}.c32{width:32px;height:32px}.c30{width:30px;height:30px}
+.c36{width:36px;height:36px}
 
-/* ---- day strip: the app's Chip ---- */
+/* day strip: the app's Chip */
 .strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0 -2px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .strip::-webkit-scrollbar{display:none}
@@ -91,13 +84,12 @@ body{
   color:rgba(255,255,255,.85);border:1px solid var(--stroke);cursor:pointer;white-space:nowrap;
   background-color:rgba(0,0,0,.776);
   background-image:linear-gradient(180deg,var(--top),var(--bottom))}
-.chip[aria-selected="true"]{color:#fff;
-  border-color:rgba(177,203,255,0.7240);
+.chip[aria-selected="true"]{color:#fff;border-color:rgba(177,203,255,0.7240);
   background-image:linear-gradient(180deg,rgba(177,203,255,0.5242),rgba(177,203,255,0.2158))}
 .chip .tick{font-size:11px;color:rgba(157,190,255,.95);margin-inline-start:6px}
 
-/* ---- hero ---- */
-.nav{display:flex;align-items:center;gap:0}
+/* hero: day */
+.nav{display:flex;align-items:center}
 .nav .dateline{flex:1;text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
 .nav .circle{margin:0}
 .nav .next{margin-inline-start:8px}
@@ -110,11 +102,13 @@ body{
 .action .count{margin-inline-start:auto;font-size:16px;font-weight:500;color:rgba(255,255,255,.8)}
 .bar{height:5px;border-radius:2.5px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:2.5px;min-width:5px;transition:width .25s ease}
+.bar.thin{height:4px;border-radius:2px;margin-top:8px}
+.bar.thin i{border-radius:2px;min-width:4px}
 
-/* ---- tasks ---- */
-.head{display:flex;align-items:center;gap:0}
-.head .section{flex:1;padding-bottom:0}
-.head .count{font-size:12px;color:rgba(255,255,255,.53);margin-inline-end:6px}
+/* tasks */
+.head-row{display:flex;align-items:center}
+.head-row .section{flex:1;padding-bottom:0}
+.head-row .count{font-size:12px;color:rgba(255,255,255,.53);margin-inline-end:6px}
 .task{display:flex;align-items:flex-start;padding:12px 0;cursor:pointer}
 .task .check{flex:0 0 auto;width:25px;height:25px;display:flex;align-items:center;justify-content:center}
 .task .col{flex:1;min-width:0;margin-inline-start:13px;margin-inline-end:8px}
@@ -129,109 +123,263 @@ body{
   -webkit-box-orient:vertical}
 .linkrow.big{font-size:14px;padding:9px 0}
 .linkrow.big:first-of-type{margin-top:0}
-.divider{height:1px;background:var(--hairline);margin:0}
-.empty{font-size:13px;color:rgba(255,255,255,.53);padding:10px 0 6px}
+.divider{height:1px;background:var(--hairline)}
+.empty{font-size:13px;color:rgba(255,255,255,.53);padding:10px 0 6px;margin:0}
 
-/* ---- pulse ---- */
+/* pulse + numbers */
 .pulse{display:flex}
 .pulse div{flex:1;text-align:center}
 .pulse .v{font-size:22px;font-weight:500}
 .pulse .l{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:5px}
 
-/* ---- floating bar ---- */
-.bar-tabs{position:fixed;z-index:5;bottom:calc(12px + env(safe-area-inset-bottom));
-  left:12px;right:12px;max-width:436px;margin:0 auto;display:flex;
-  border-radius:28px;border:1px solid var(--stroke);padding:7px 6px;
-  background-color:rgba(0,0,0,.851);
+/* plan screen: the day map */
+.map{display:grid;grid-template-columns:repeat(8,1fr);gap:0;direction:ltr;margin:2px 0 0;max-width:470px}
+.map button{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  background:none;border:0;padding:0;cursor:pointer}
+.map b{display:block;width:52%;aspect-ratio:1/1;border-radius:34%;background:rgba(255,255,255,.141)}
+.map button.is-today b{outline:1.4px solid rgba(255,255,255,.6);outline-offset:2.5px}
+.todayline{font-size:12px;color:rgba(255,255,255,.8);margin:10px 0 0}
+
+/* search */
+.search{display:flex;align-items:center;margin-bottom:var(--gap)}
+.search input{width:100%;border-radius:24px;border:1px solid var(--stroke);
+  background-color:rgba(0,0,0,.651);
   background-image:linear-gradient(180deg,var(--top),var(--bottom));
-  box-shadow:0 8px 30px rgba(0,0,0,.5)}
-.bar-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;
-  background:none;border:0;color:rgba(255,255,255,.54);cursor:pointer;
-  padding:7px 0 5px;font:400 11.5px 'Plex Arabic',sans-serif}
-.bar-tabs button.on{color:#fff;font-weight:500}
-.bar-tabs .dot{display:block;width:14px;height:2px;border-radius:1px;background:rgba(157,190,255,.9);margin-top:6px}
+  color:#fff;font:400 14px 'Plex Arabic',sans-serif;padding:13px 16px;outline:none}
+.search input::placeholder{color:rgba(255,255,255,.4)}
+
+/* day rows */
+.dayrow{display:flex;align-items:center;padding:12px 0;cursor:pointer;width:100%;
+  background:none;border:0;color:inherit;text-align:start;font:inherit}
+.dayrow .col{flex:1;min-width:0}
+.dayrow .s{font-size:14px;color:#fff;margin:0}
+.dayrow .m{font-size:10.5px;color:rgba(255,255,255,.47);margin:4px 0 0}
+.dayrow .c{font-size:12px;color:rgba(255,255,255,.53);font-weight:500}
+
+/* bars (last 14 days) */
+.bars{display:flex;align-items:flex-end;gap:0;height:86px;margin-top:2px}
+.bars div{flex:1;display:flex;align-items:flex-end;justify-content:center;height:100%;
+  position:relative;padding-bottom:14px}
+.bars div::before{content:"";position:absolute;left:50%;transform:translateX(-50%);
+  bottom:14px;top:4px;width:52%;border-radius:6px;background:rgba(255,255,255,.1216)}
+.bars i{display:block;width:52%;border-radius:6px;min-height:3px;
+  background:linear-gradient(180deg,rgba(157,190,255,.95),rgba(157,190,255,.35));
+  position:relative;z-index:1}
+
+/* subject rows + log */
+.subj{padding:10px 0}
+.subj .sline{display:flex;align-items:baseline}
+.subj .name{flex:1;font-size:14px;color:rgba(255,255,255,.9)}
+.subj .num{font-size:10.5px;font-weight:500}
+.logrow{display:flex;align-items:baseline;padding:8px 0}
+.logrow .d{flex:1;font-size:12px;color:rgba(255,255,255,.8)}
+.logrow .n{font-size:10.5px}
+
+/* floating bar */
+.bar-tabs{position:fixed;z-index:5;bottom:calc(12px + env(safe-area-inset-bottom));
+  left:12px;right:12px;max-width:436px;margin:0 auto;display:flex;border-radius:28px;
+  border:1px solid var(--stroke);padding:7px 6px;background-color:rgba(0,0,0,.851);
+  background-image:linear-gradient(180deg,var(--top),var(--bottom));
+  box-shadow:0 8px 30px rgba(0,0,0,.5);backdrop-filter:blur(14px)}
+.bar-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;background:none;
+  border:0;color:rgba(255,255,255,.54);cursor:pointer;padding:7px 0 5px;
+  font:400 11.5px 'Plex Arabic',sans-serif}
 .bar-tabs button span{line-height:1.15}
+.bar-tabs button.on{color:#fff;font-weight:500}
+.bar-tabs .dot{display:block;width:14px;height:2px;border-radius:1px;
+  background:rgba(157,190,255,.9);margin-top:6px}
 .bar-tabs svg{display:block;margin-bottom:4px}
 .foot{font-size:11px;color:rgba(255,255,255,.34);text-align:center;padding:4px 0 0}
-@media (min-width:700px){ .wrap{padding-bottom:120px} }
+[hidden]{display:none!important}
+
+/* ---- responsive: tablet and desktop keep the same components, wider ---- */
+@media (min-width:760px){
+  .wrap{max-width:600px;padding-bottom:120px}
+  .bar-tabs{max-width:420px}
+}
+@media (min-width:1100px){
+  body[data-view="plan"] .wrap,body[data-view="progress"] .wrap{max-width:1060px;padding:32px 24px 130px}
+  .cols{display:grid;grid-template-columns:1.18fr .82fr;gap:12px;align-items:start}
+  .cols>.col{min-width:0}
+  .cols>.col>*:last-child{margin-bottom:0}
+  body[data-view="plan"] .hero{display:flex;flex-direction:column;align-items:center}
+  body[data-view="plan"] .hero .section{align-self:stretch}
+  body[data-view="plan"] .map{width:100%}
+  .bar-tabs{max-width:380px;bottom:24px}
+}
+@media (min-width:1400px){
+  body[data-view="plan"] .wrap,body[data-view="progress"] .wrap{max-width:1200px}
+}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i style="left:calc(22% - 34vw);top:calc(14% - 34vw);width:68vw;height:68vw;background:radial-gradient(circle, rgba(117,151,224,0.620) 0%, rgba(117,151,224,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(86% - 32vw);top:calc(30% - 32vw);width:64vw;height:64vw;background:radial-gradient(circle, rgba(18,58,94,0.460) 0%, rgba(18,58,94,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(52% - 40vw);top:calc(74% - 40vw);width:79vw;height:79vw;background:radial-gradient(circle, rgba(85,109,173,0.460) 0%, rgba(85,109,173,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(12% - 28vw);top:calc(88% - 28vw);width:55vw;height:55vw;background:radial-gradient(circle, rgba(20,52,58,0.460) 0%, rgba(20,52,58,0.150) 55%, rgba(0,0,0,0) 100%)"></i><i style="left:calc(92% - 24vw);top:calc(92% - 24vw);width:48vw;height:48vw;background:radial-gradient(circle, rgba(58,32,48,0.460) 0%, rgba(58,32,48,0.150) 55%, rgba(0,0,0,0) 100%)"></i></div>
 <div class="scrim" aria-hidden="true"></div>
 
-<div class="wrap">
-  <div class="topbar">
-    <span class="brand">خطة زيزو</span>
-    <button class="circle c34" id="goToday" aria-label="النهاردة"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg></button>
-    <button class="circle c34" id="goLinks" aria-label="روابط الخطة"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7"/></svg></button>
-  </div>
+<main class="wrap">
 
-  <div class="strip" id="strip" role="tablist" aria-label="أيام الخطة"></div>
+  <!-- ============ النهاردة ============ -->
+  <section id="v-today">
+    <div class="topbar">
+      <span class="brand">خطة زيزو</span>
+      <button class="circle c34" id="goToday" aria-label="النهاردة"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg></button>
+      <button class="circle c34" id="goPlan" aria-label="الخطة"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7"/></svg></button>
+    </div>
+    <div class="strip" id="strip" role="tablist" aria-label="أيام الخطة"></div>
+    <section class="glass hero">
+      <div class="nav">
+        <button class="circle c32" id="prev" aria-label="اليوم اللي فات"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="dateline" id="dateline"></div>
+        <button class="circle c32 next" id="next" aria-label="اليوم اللي بعده"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      </div>
+      <h1 class="display" id="subject"></h1>
+      <p class="kicker" id="kicker"></p>
+      <div class="action">
+        <button class="pill" id="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span id="pillLabel">علّم الكل</span></button>
+        <span class="count" id="heroCount"></span>
+      </div>
+      <div class="bar"><i id="heroBar"></i></div>
+    </section>
 
-  <section class="glass hero" id="hero">
-    <div class="nav">
-      <button class="circle c32 prev" id="prev" aria-label="اليوم اللي فات"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="dateline" id="dateline"></div>
-      <button class="circle c32 next" id="next" aria-label="اليوم اللي بعده"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="cols">
+      <div class="col">
+        <section class="glass card">
+          <div class="head-row">
+            <p class="section">المهام</p>
+            <span class="count" id="taskCount"></span>
+            <button class="circle c30" id="toggleAll" aria-label="علّم كل مهام اليوم"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="17" cy="12" r="2"/><circle cx="19" cy="17" r="2"/></svg></button>
+          </div>
+          <div id="tasks"></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="glass card" id="linksCard" hidden>
+          <p class="section">روابط اليوم</p>
+          <div id="dayLinks"></div>
+        </section>
+
+        <section class="glass quiet" id="noteCard" hidden>
+          <p class="section">ملاحظة الخطة</p>
+          <p class="body" id="noteBody" dir="auto" style="font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.32"></p>
+        </section>
+
+        <section class="glass card">
+          <div class="pulse">
+            <div><div class="v" id="pAll">0</div><div class="l">الخطة كلها</div></div>
+            <div><div class="v" id="pDay">0</div><div class="l">مهام النهاردة</div></div>
+            <div><div class="v" id="pStreak">—</div><div class="l">أيام ورا بعض</div></div>
+          </div>
+        </section>
+      </div>
     </div>
-    <h1 class="display" id="subject"></h1>
-    <p class="kicker" id="kicker"></p>
-    <div class="action">
-      <button class="pill" id="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span id="pillLabel">ابدأ المذاكرة</span></button>
-      <span class="count" id="heroCount"></span>
-    </div>
-    <div class="bar"><i id="heroBar"></i></div>
   </section>
 
-  <section class="glass card">
+  <!-- ============ الخطة ============ -->
+  <section id="v-plan" hidden>
     <div class="head">
-      <p class="section">المهام</p>
-      <span class="count" id="taskCount"></span>
-      <button class="circle c30" id="toggleAll" aria-label="علّم الكل"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="17" cy="12" r="2"/><circle cx="19" cy="17" r="2"/></svg></button>
+      <button class="circle c36 back" data-view="today" aria-label="رجوع"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <h2>الخطة</h2>
     </div>
-    <div id="tasks"></div>
+
+    <section class="glass hero">
+      <p class="section">إنت فين</p>
+      <div class="map" id="map"></div>
+      <p class="todayline" id="mapToday"></p>
+    </section>
+
+    <div class="cols">
+      <div class="col">
+        <div class="search">
+          <input id="q" type="search" placeholder="ابحث في المهام والمواد والملاحظات" aria-label="ابحث في الخطة">
+        </div>
+        <section class="glass card" id="searchCard" hidden>
+          <p class="section">نتايج البحث</p>
+          <div id="searchResults"></div>
+        </section>
+        <section class="glass card">
+          <p class="section">كل الأيام</p>
+          <div id="allDays"></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="glass quiet" id="planLinksCard">
+          <p class="section">روابط الخطة</p>
+          <div id="planLinks"></div>
+        </section>
+      </div>
+    </div>
   </section>
 
-  <section class="glass card" id="linksCard" hidden>
-    <p class="section">روابط اليوم</p>
-    <div id="dayLinks"></div>
-  </section>
+  <!-- ============ تقدمك ============ -->
+  <section id="v-progress" hidden>
+    <div class="head">
+      <button class="circle c36 back" data-view="today" aria-label="رجوع"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <h2>تقدمك</h2>
+    </div>
 
-  <section class="glass card" id="planCard">
-    <p class="section">روابط الخطة</p>
-    <div id="planLinks"></div>
-  </section>
+    <section class="glass hero">
+      <p class="section">فاضل إيه</p>
+      <h1 class="display tight" id="leftBig"></h1>
+      <p class="body" id="leftLine" style="color:rgba(255,255,255,.8);line-height:1.32;padding-top:8px"></p>
+      <div class="bar"><i id="allBar"></i></div>
+      <p class="meta" id="allCount" style="color:rgba(255,255,255,.53);padding-top:9px"></p>
+    </section>
 
-  <section class="glass quiet" id="noteCard" hidden>
-    <p class="section">ملاحظة الخطة</p>
-    <p class="body" id="noteBody" style="font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.32"></p>
-  </section>
+    <div class="cols">
+      <div class="col">
+        <section class="glass card" id="lateCard" hidden>
+          <p class="section">متأخرات</p>
+          <div id="lateList"></div>
+        </section>
 
-  <section class="glass card" id="pulseCard">
-    <div class="pulse">
-      <div><div class="v" id="pAll">0</div><div class="l">الخطة كلها</div></div>
-      <div><div class="v" id="pDay">0</div><div class="l">مهام النهاردة</div></div>
-      <div><div class="v" id="pStreak">—</div><div class="l">أيام ورا بعض</div></div>
+        <section class="glass card">
+          <p class="section">الأرقام</p>
+          <div class="pulse">
+            <div><div class="v" id="nStreak">0</div><div class="l">ورا بعض</div></div>
+            <div><div class="v" id="nBest">0</div><div class="l">أطول سلسلة</div></div>
+            <div><div class="v" id="nDone">0</div><div class="l">خلصت من ٨٧</div></div>
+          </div>
+        </section>
+
+        <section class="glass card">
+          <p class="section">آخر ١٤ يوم</p>
+          <div class="bars" id="bars"></div>
+          <p class="meta" id="barsCaption" style="color:rgba(255,255,255,.6);padding-top:10px"></p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="glass card">
+          <p class="section">المواد</p>
+          <div id="subjects"></div>
+        </section>
+
+        <section class="glass card">
+          <p class="section">سجل الأيام</p>
+          <div id="log"></div>
+        </section>
+      </div>
     </div>
   </section>
 
   <p class="foot" id="foot"></p>
-</div>
+</main>
 
-<div class="bar-tabs" role="tablist" aria-label="تنقّل">
-  <button class="on" data-go="today"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg><span>النهاردة</span><i class="dot"></i></button>
-  <button data-go="plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>الخطة</span></button>
-  <button data-go="pulse"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>تقدمك</span></button>
-</div>
+<nav class="bar-tabs" role="tablist" aria-label="تنقّل">
+  <button data-view="today" class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg><span>النهاردة</span><i class="dot"></i></button>
+  <button data-view="plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>الخطة</span></button>
+  <button data-view="progress"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>تقدمك</span></button>
+</nav>
 
 <script>
-const ICON_NOTE = "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3.5h8l4 4V20a1 1 0 01-1 1H6a1 1 0 01-1-1V4.5a1 1 0 011-1z\"/><path d=\"M14 3.5V8h4\"/></svg>";
-const ICON_CHECK_CIRCLE = "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.2\"/><path d=\"M8 12.4l2.6 2.6L16 9.6\"/></svg>";
 const PLAN = {"note":"Study before 7 PM; work 7-11 PM has no study. If a lesson is early, study before it.","days":[[1,"الاثنين 7 ديسمبر","2026-12-07","تاريخ","مدرسة ٨–١١ · مفيش دروس",[["بناء الدولة المصرية واستمرارها عبر التاريخ","تاريخ",[["شرح","https://drive.google.com/file/d/1f0IhaqAO368Smd0ccZ59gRvgxT8oiEdr/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1JncSAu9OCGboziwHK20f9jRXNuCvtDW_/view","pdf"],["ريكورد","https://drive.google.com/file/d/18JOrZMyQpruMH2RqomkW3oMeqgeDrafz/view","voice"]]],["الدولة المصرية القديمة ومقاومة الاحتلال","تاريخ",[["شرح","https://drive.google.com/file/d/1Wud7NSuxIi2v8zJQn-TmBfX_kxwuTmpf/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1bTPvPCfXloUpZp7-vPkWjjg2Vby3C9HM/view","pdf"],["ريكورد","https://drive.google.com/file/d/1ZsXrzbKXi6cBcOEjxNlXc6CSVZvP70Mo/view","voice"]]]],[]],[2,"الثلاثاء 8 ديسمبر","2026-12-08","فيزياء","فيزياء ٦:٣٠ · عربي ٨م",[["قفل سريع: الدروس ١–١٢ (الفصل الأول) — القوانين + ريكورد كل درس","فيزياء",[["ريكورد · 00 Ch1 Revision voice","https://drive.google.com/file/d/1clF5wx0Qi7bdJoONX6ZylIAWRWZirWAk/view","voice"],["Chapter 1 - Laws and Formulas Only (1-1 to 1-12)","https://drive.google.com/file/d/1KtqJNxatatxN7QPVZnQX03mX8LitD3JS/view","pdf"],["Chapter 1 - Revision (formulas, traps, mini-test)","https://drive.google.com/file/d/1uDVIRlbPotZ3-zVKboHHdkKN4bH4fVUJ/view","pdf"],["Physics Chapter 1 - Full Booklet (1-1 to 1-12)","https://drive.google.com/file/d/17tEBCKKfbbJjvsVQcqd1SdrnXOzqAGZ_/view","pdf"]]]],[["ريكورد · 1-01 Velocity Vectors and Relative Velocity","https://drive.google.com/file/d/1VDfH0yWra1Ip7DOErTixMqxaDNFpSos9/view","voice"],["ريكورد · 1-02 Horizontal Projectile Motion","https://drive.google.com/file/d/10Xn18TWQ6ny_TdeCA2Zonz4A7R9wIqwZ/view","voice"],["ريكورد · 1-03 Projectile Motion at an Angle","https://drive.google.com/file/d/1GMV12ezVkn4j5mFjxubstzI6G5RWYHej/view","voice"],["ريكورد · 1-04 Moment of a Force","https://drive.google.com/file/d/1UB7qditOR0VB-E2shrXG_LvbGeQhsoV_/view","voice"],["ريكورد · 1-05 Equilibrium of Forces","https://drive.google.com/file/d/19NcEtGe32FZERptS1WPsyQdiXOB9N-at/view","voice"],["ريكورد · 1-06 Power and Efficiency","https://drive.google.com/file/d/1DNhL8uvC6uK1W1Qg1Q-mgt54OSLC_kdR/view","voice"],["ريكورد · 1-07 Momentum and Impulse","https://drive.google.com/file/d/1JPjxU27QiZedq30vaS-n-ow8tSgw9iGF/view","voice"],["ريكورد · 1-08 The Law of Conservation of Momentum","https://drive.google.com/file/d/1URFuDWRPwBnqivQeX8V28DE8y-RuGZiv/view","voice"],["ريكورد · 1-09 Momentum and Mechanical Energy","https://drive.google.com/file/d/1OkM5w0OLmyF9i0zOkdhK7z81v9lBpp3-/view","voice"],["ريكورد · 1-10 Uniform Circular Motion and Centripetal Force","https://drive.google.com/file/d/1Iwf7Vv-YiYr1zPc_dPvwy9-fm2Pd8Oeg/view","voice"],["ريكورد · 1-11 Circular Motion - Horizontal and Vertical","https://drive.google.com/file/d/1IxtAwg5A2pYshaQdtE3d1067M4bspU8I/view","voice"],["ريكورد · 1-12 Kepler's Laws and Universal Gravitation","https://drive.google.com/file/d/1KVURKWo9VELCw0KFyJ4TlGXPmrrRZwwC/view","voice"],["محاضرة · lesson 1","https://www.youtube.com/watch?v=CThLpeHHEOE","video"],["محاضرة · lesson 2","https://www.youtube.com/watch?v=dNS2h0gtKaU","video"],["محاضرة · lesson 3, lecture 3 (covers lessons 2 and 3)","https://www.youtube.com/watch?v=Bd37qV80YBM","video"],["محاضرة · lesson 3, practice on projectiles at an angle","https://www.youtube.com/watch?v=1iZAQ_INYK4","video"],["محاضرة · lessons 4 and 5 in one video","https://www.youtube.com/watch?v=2P2uvZGA_xk","video"],["محاضرة · lesson 8","https://www.youtube.com/watch?v=Vk8s94lXILU","video"],["محاضرة · lesson 10 (22 min)","https://www.youtube.com/watch?v=VL21yne6ZpE","video"]]],[3,"الأربعاء 9 ديسمبر","2026-12-09","تاريخ","تاريخ ٥م · English ٩م",[["التحولات الكبرى في مصر: العصر الوسيط","تاريخ",[["شرح","https://drive.google.com/file/d/1LrE4sXDBy5ykIGz0JpJVhLLDnVE8WQT6/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1YwqMq0h0GX9MD_AZzcmb1o4zFyUA58ar/view","pdf"],["ريكورد","https://drive.google.com/file/d/1wWmwXrX5Dp84d9jQlPgZ3ZmVmXFWxdXp/view","voice"]]],["التحولات الكبرى في مصر: العصر الحديث","تاريخ",[["شرح","https://drive.google.com/file/d/1rS5HFD88QmxcHCdvhjM0ufwOyWdUsFMJ/view","pdf"],["مذاكرة","https://drive.google.com/file/d/10PJxFvbcPGCTY82c3vr0JkkPxnVo4Zfv/view","pdf"],["ريكورد","https://drive.google.com/file/d/1ppoM_Dn4hagfIkAFddcX5kp9qER6ExXM/view","voice"]]]],[]],[4,"الخميس 10 ديسمبر","2026-12-10","English","مدرسة ٨–١١ · فيزياء ٥م",[["Unit 1: Social Media and Self-Image","English",[["شرح","https://drive.google.com/file/d/1HS0ljpQO-3uGOG0Zx9pSUXTiVZoeIeXB/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1uN7zxXnNEbHzXRGTv5xlZ_FQuEtDp1Wz/view","pdf"],["ريكورد","https://drive.google.com/file/d/188rJ2XgYWSZa8szb6ec5WfyghP9U9bDS/view","voice"]]],["Exploring Modern Lifestyles","English",[["شرح","https://drive.google.com/file/d/1YD_Oc-XSpDA3irpOgl5ODU_ndNny8V3e/view","pdf"],["مذاكرة","https://drive.google.com/file/d/12AmlpmS7xt01q9O0R9UcHCGh1YALmUhS/view","pdf"],["ريكورد","https://drive.google.com/file/d/1JwWSOSDjlXCHk8LYI9Pnu4ORRQ1Vfw6H/view","voice"]]],["Whose Responsibility Is It?","English",[["شرح","https://drive.google.com/file/d/1W9HJ5RrZvlcmCnbR6UI-hB_xoKsquml2/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1MTmecvj_ZyFzpXopXCi6VpcNz9so5LlA/view","pdf"],["ريكورد","https://drive.google.com/file/d/1fqzrQFITslH0H0u5rm26AuLHPq3EV9pz/view","voice"]]],["Understanding Mental Health","English",[["شرح","https://drive.google.com/file/d/1uI-G9fO3gY_OTQB8Oy59F_p1j2SKQ88t/view","pdf"],["مذاكرة","https://drive.google.com/file/d/17VLZH2YV5Iq0-q-LPcVaEy7jbvSEayf6/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Ql4yAW_V-ShSlV3PuindwBosrtqV89e_/view","voice"]]],["The Lost World: Chapter One","English",[["شرح","https://drive.google.com/file/d/1yKF3jbyN9o5Obfvh3KjTyrCDEeNP7NGg/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1ho9L-gpo5ViJKANrxIanjsnacW0v0dfq/view","pdf"],["ريكورد","https://drive.google.com/file/d/1zGiPuiq4u1WzL5Yj5F3FxEqsuv1vtP2F/view","voice"]]]],[]],[5,"الجمعة 11 ديسمبر","2026-12-11","عربي","مفيش دروس",[["نص: العلم بين القانون والضمير","عربي",[["شرح","https://drive.google.com/file/d/1fnaT5gR04jUXBaY8ppeJsO1C3mBi6wV0/view","pdf"],["مذاكرة","https://drive.google.com/file/d/19VkqMsq8F3Db7kmNqJNCn2VxF_0wm071/view","pdf"],["ريكورد","https://drive.google.com/file/d/1mpT1pFB_uW94hRe58oEd0BiF4HMGDc9F/view","voice"]]],["الخلق جوهر الفضيلة","عربي",[["شرح","https://drive.google.com/file/d/1eqy3rPxIysV_SApJb-UpRVpS8nZZKMRN/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1cVobmH__PdrBvlUOAYVERIY85RknDiM4/view","pdf"],["ريكورد","https://drive.google.com/file/d/1ct-ypblz9w102efhdlEHo5t_uVL_bqA6/view","voice"]]],["العلم نور","عربي",[["شرح","https://drive.google.com/file/d/1EAjD2WrZrAmmUcJ6jCjUtPfJFX7bs6YK/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1sb2C7ruN74cwHR-3Zz1WQgRnSXMYMLIb/view","pdf"],["ريكورد","https://drive.google.com/file/d/1evCTcbWMfAgQ9lwE8mocxBwCrJcp20Dp/view","voice"]]],["وصية إلى ولدي","عربي",[]],["التقنية وصناعة الرأي العام","عربي",[["شرح","https://drive.google.com/file/d/1S-HLNfqGjYC2CLwYYeq8g7vV22jMEGAN/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1_uxczoTUSy_Kx_wiz5AMZImFEhnhTx07/view","pdf"],["ريكورد","https://drive.google.com/file/d/1JZ7-pgiw7akU9y5MKvbMKYz5pk1O5L7J/view","voice"]]],["بين الذوق والعقل","عربي",[["شرح","https://drive.google.com/file/d/1BieGVkhd6U_kF3qcMBoxHAS0YdKkVngy/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1MAPclLFD0Y19k-0q6TjU-B8YAbHQ-wwt/view","pdf"],["ريكورد","https://drive.google.com/file/d/1c_P6coLlDZhwnaVolgETtDW-uiYjzyOU/view","voice"]]],["أثر الكلمة وحفظ اللسان","عربي",[["شرح","https://drive.google.com/file/d/1cOEztiK-N6X9kdZuOfxrgl6kq2bKHn1I/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1Ry8YlPl7ZldQlCXHXHnd2VaLAVhmkXIg/view","pdf"],["ريكورد","https://drive.google.com/file/d/1CIEzo7cZk63cF3BF_O1h1F99p1qfw7Bc/view","voice"]]]],[]],[6,"السبت 12 ديسمبر","2026-12-12","فيزياء","عربي ١٠ص + محاضرة جديدة",[["Simple Harmonic Motion","فيزياء",[["مذاكرة","https://drive.google.com/file/d/1x-WLxVo35pULs5XPVYx4kRjSKUSG7eIO/view","pdf"],["2-01 Explanation","https://drive.google.com/file/d/1OHHjBXxwpGO-SeahAl1bG-mEa_9ayDgW/view","pdf"],["ريكورد · 2-01 Voice explanation","https://drive.google.com/file/d/1KjaoCaD1J4c8AQwsh1wn2v4gl0yGn4IW/view","voice"],["محاضرة · Simple Harmonic Motion","https://www.youtube.com/watch?v=P8jxgVwwrMg","video"]]],["The Mass–Spring Oscillator","فيزياء",[["مذاكرة","https://drive.google.com/file/d/1Kg2lzZDtLqoGlrWQVFmhqh7R3DY4_7C-/view","pdf"],["2-02 Explanation","https://drive.google.com/file/d/1MYLbc55VbNzYbEzcvNcLQdjy4iP1wvrx/view","pdf"],["ريكورد · 2-02 Voice explanation","https://drive.google.com/file/d/1juCUI3f9dkqUjaSlGNsDLdLaqzbm0zKb/view","voice"],["محاضرة · lesson 14, spring pendulum","https://www.youtube.com/watch?v=ExdNVziTy5s","video"]]]],[]],[7,"الأحد 13 ديسمبر","2026-12-13","تاريخ","تاريخ ٥م · English ٩م",[["سياسات الاحتلال بمصر في العصر الحديث","تاريخ",[["شرح","https://drive.google.com/file/d/1CiG12bP8tbvImL32M40NALCxU-jIlp_f/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1YBNK9Se3VzYkDJTZ4xqsBUfridadtYp2/view","pdf"],["ريكورد","https://drive.google.com/file/d/1DFrDaEX1QVHXOGgnl6quSfserMhGdmet/view","voice"]]],["صمود الشعب المصري ومقاومة الاحتلال","تاريخ",[["شرح","https://drive.google.com/file/d/1LKvgEvGnSTB6pbH7ujkTBEznR6F99FlN/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1tKCfzyqQLaxQNT-_YoqgUHoILGydBBSW/view","pdf"],["ريكورد","https://drive.google.com/file/d/1otgq-hKL79pyFZ3pufzGIqYItd1d2wJX/view","voice"]]]],[]],[8,"الاثنين 14 ديسمبر","2026-12-14","عربي","مدرسة ٨–١١ · مفيش دروس",[["نص: حقوق الإنسان بين العالمية والخصوصية","عربي",[["شرح","https://drive.google.com/file/d/1mUN2p1RyddxLKasIoxsDNbXsi4RK--vI/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1YVCUzs5tdsItkSoKkiWKMLGXVr0y7MJM/view","pdf"],["ريكورد","https://drive.google.com/file/d/1RZ86CqIHka58mgA1WFE3QayfaEvvgMOe/view","voice"]]],["الحرية الفكرية","عربي",[["شرح","https://drive.google.com/file/d/1nBF9W8Oi8kTVOK4lSeUwF0C9Y-l-_MX_/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1A4bq7drCWMTxW6KUlBA2LzS-81ogJH3w/view","pdf"],["ريكورد","https://drive.google.com/file/d/1sJ_4QGiVH2_Odm4J-rZ8K_-6b4-tjuF5/view","voice"]]],["يا أخي الإنسان","عربي",[["شرح","https://drive.google.com/file/d/18MvElEoR82fgD_tNacp-9AEV9ZRzMEBC/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1NZbuWnZ0-rAeGUg1m6ZcSFU8wKvrRM0H/view","pdf"],["ريكورد","https://drive.google.com/file/d/1D3WSyW_F7UEnbcYEYBr-6__FT2mDmDMg/view","voice"]]],["نحو: الأسماء الخمسة","عربي",[["شرح","https://drive.google.com/file/d/1uclM9E8IkpEMwknbbhlqr3uyi16fjEhB/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1bnY4HJKl9J6KVkndtn-MAxG6YlAl0J9X/view","pdf"],["ريكورد","https://drive.google.com/file/d/1UKt_MktttCHXjJGwoOooNLYTdjRL1bJk/view","voice"]]],["تابع الأسماء الخمسة","عربي",[["شرح","https://drive.google.com/file/d/1SlMy7xgyy6z1BImb76o5jfiC1NAZqViB/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1nPLOoKAGQyvfBVa61CRQ7GfXSUG8iI5C/view","pdf"],["ريكورد","https://drive.google.com/file/d/10tkv-DD-eQVdPuueFc4bp02T0zrWEB9h/view","voice"]]],["الممنوع من الصرف وعلل منعه","عربي",[["شرح","https://drive.google.com/file/d/1R4H03YISyz087IHToJfB1ICh8uNBlXN-/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1uGjxHTYEozupsh-HvYw-ikLRRAQtd1vJ/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Gk1B3PYT-bQJGQxNb3hI5xkbYDdY6I2S/view","voice"]]]],[]],[9,"الثلاثاء 15 ديسمبر","2026-12-15","فيزياء","فيزياء ٦:٣٠ · عربي ٨م",[["The Simple Pendulum","فيزياء",[["شرح","https://drive.google.com/file/d/1X7M-_AnNmF2ps7RxyVqQ44QTNBbTRav-/view","pdf"],["مذاكرة","https://drive.google.com/file/d/12gXklPHcndPrD53bMzGxxmx8Xp_2zw2j/view","pdf"],["ريكورد","https://drive.google.com/file/d/10XFdWyq9uvrffhrCKzVSu-hVnr6IuhFQ/view","voice"]]],["Sine Waves","فيزياء",[["شرح","https://drive.google.com/file/d/1UE_U8_xykuIxFPfDjNVa1L_QWQAlgTl_/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1QPLSBybZ3P_5PeR9G7Blzfge_aC-Cml8/view","pdf"],["ريكورد","https://drive.google.com/file/d/10ePlOg0IrU9FFyAk-E0xIg_z4hSXPMIw/view","voice"]]]],[]],[10,"الأربعاء 16 ديسمبر","2026-12-16","تاريخ","تاريخ ٥م · English ٩م",[["ثورة ٢٣ يوليو والتحولات الكبرى في مصر","تاريخ",[["شرح","https://drive.google.com/file/d/1z9g8ht2A36Tgu5xcYbd9pJ5mMwRWZd2Y/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1gmYfjC859QDrMJuieIrJriTKY2oFnSBs/view","pdf"],["ريكورد","https://drive.google.com/file/d/18BrNiZfaQXBrZNpOHOZskhDOh5a1Oklp/view","voice"]]],["الهوية الوطنية في مواجهة الاستعمار الجديد","تاريخ",[["شرح","https://drive.google.com/file/d/1EKlc5AV6LByiSUP-RWHixmUhpIFuG5es/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1KQpT27FWtSmyvvZJcjTDqgJCUcnCD3zZ/view","pdf"],["ريكورد","https://drive.google.com/file/d/1kG-Acb_EAXOMDsljkLH-0yxMfY5J5OiR/view","voice"]]]],[]],[11,"الخميس 17 ديسمبر","2026-12-17","English","مدرسة ٨–١١ · فيزياء ٥م",[["Unit 2: Screen Time and Young People","English",[["شرح","https://drive.google.com/file/d/1aVeYmeBOx1SsWoz3-O268BJcbhsxydJa/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1-iS-Qv2SHehQIhJFOleT-kQC8zeVPKSB/view","pdf"],["ريكورد","https://drive.google.com/file/d/1DnqeVbhKtpOa4tMXDKxZyV0o3P4mrsDe/view","voice"]]],["Creative Arts as Leisure Activities","English",[["شرح","https://drive.google.com/file/d/1zQytPkvoDYCswrb0mucAkCPCi-61_V_X/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1l1wJAZrhTzReqBh3KvPWAUGFAFhnygyb/view","pdf"],["ريكورد","https://drive.google.com/file/d/1JtMzJOeVQQ1tj62OfNzy1AFB79r5auUE/view","voice"]]],["Sport and Physical Activity as Leisure","English",[["شرح","https://drive.google.com/file/d/1_hfv7Int_WZZaAI6MXEVA32pFC55h-AC/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1kH1p4p0krgUV79OXbWJJTD6xLs7cmFNd/view","pdf"],["ريكورد","https://drive.google.com/file/d/1d2EZJVwh7tpQS79z4qtpnb4ntvdKTTIG/view","voice"]]],["Not Exactly a Relaxing Day","English",[["شرح","https://drive.google.com/file/d/1i6XCo6a7nNeVx_-TqjOxa0opj5MQD2cp/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1Kq9N8zX7tQz5_M5Uv0xVx1O4jui4wUOi/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Dj2EWh3O08c9fiYUD5tM8TQaQAYBaXie/view","voice"]]],["Grammar and Skills: Participle Phrases","English",[["شرح","https://drive.google.com/file/d/1sz8mPtv9CpqYlh-8B1h0SGEA2khbtnXL/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1l3Qg-JT9jTpYqBwt4w_Qw3bGeq21do_V/view","pdf"],["ريكورد","https://drive.google.com/file/d/11xFUVCAGPpufvvi4eGIAwwHY-wW8B6Au/view","voice"]]]],[]],[12,"الجمعة 18 ديسمبر","2026-12-18","عربي","مفيش دروس",[["نحو: تابع الممنوع من الصرف","عربي",[["شرح","https://drive.google.com/file/d/1X0UVePUUwXqTX8D5MbwEyDZuVxlbOJwH/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1nAe-E4a7KG3x31-SSWrjKWJ5n8ODait2/view","pdf"],["ريكورد","https://drive.google.com/file/d/1nfBM25A7npgWayL5BxvebpdISnIkEk9c/view","voice"]]],["النعت والبدل والتمييز بينهما","عربي",[["شرح","https://drive.google.com/file/d/1EKtkUJxDacpfD1dJyc_enkj5SCBEKS_w/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1C8PKo0Ex_YsiJJ2ODzmIyGWp5BrE5ITK/view","pdf"],["ريكورد","https://drive.google.com/file/d/1b3StZ_Fd_QvYvCoKaDqwhMpyjrpiIxnJ/view","voice"],["شرح إضافي · 05 Extra تكملة النعت الحقيقي والسببي (ملف شرح)","https://drive.google.com/file/d/1sNYoYs8ny5SxBBMLiZ2QiQMAFkVm5QYc/view","pdf"],["شرح إضافي · 06 Extra تكملة النعت الحقيقي والسببي (ملف مذاكرة)","https://drive.google.com/file/d/16sXDxpFBFTLpeUiCROcnzELmO3wmYFaV/view","pdf"]]],["العطف","عربي",[["شرح","https://drive.google.com/file/d/1eltg5L0_IUtjrweP5L2iSlIsgnZ_l4Nf/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1L7mDaoLQEDYZZGG_Gxh3b6M1O2SkiD61/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Mnma9CW_78QAGMEg9BmqF2wWg9wmKpHw/view","voice"]]],["المجرورات","عربي",[["شرح","https://drive.google.com/file/d/1bW4-DQTBp61A5I2bZ7pd2i9-VjrJqjHl/view","pdf"],["مذاكرة","https://drive.google.com/file/d/129fAGScvl_Aw-LrWp6J0vwme8jcTl95F/view","pdf"],["ريكورد","https://drive.google.com/file/d/1BV1nUwYoWpcJkzS-rbTXPXnXL51mLe9H/view","voice"]]],["إن وأخواتها","عربي",[["شرح","https://drive.google.com/file/d/18kxYWDA58pltenukEvn4bToXRvg7hIFF/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1mvgZX-IDc89d4sdmmzS_rIaBEhP48t09/view","pdf"],["ريكورد","https://drive.google.com/file/d/15n87M5D7AQj92KQxD0yRmNNonIHMMapX/view","voice"]]],["علامات الإعراب الأصلية والفرعية","عربي",[["شرح","https://drive.google.com/file/d/1Gz0F6BDoWbOfEsG3yxnh_ANQuCePW0Jt/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1k-7EHB9IYfEVCDD3LCPVb6Q60dEPIyvr/view","pdf"],["ريكورد","https://drive.google.com/file/d/1ug-U2oTHJtwHs616PPEgF2982905DKD7/view","voice"]]]],[]],[13,"السبت 19 ديسمبر","2026-12-19","English","عربي ١٠ص + محاضرة جديدة",[["Consolidation Review A (Units 1–2)","English",[["شرح","https://drive.google.com/file/d/11QcCmsoVAfirb9n10csQbezJKthuBDRc/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1k3AuFyJ2fSe4Bo2j4aYNo-SVQvVkYMzp/view","pdf"],["ريكورد","https://drive.google.com/file/d/1_uyQjoj90HeGMU---JFuUakckBO4dOHP/view","voice"]]],["Unit 3: Sites of Memory","English",[["شرح","https://drive.google.com/file/d/1nmgDg5PFNDen0zYP6kcaILuHa19lfyAh/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1XrGBqk98SMH6E1f9BtnfjmlNkVtGN9dA/view","pdf"],["ريكورد","https://drive.google.com/file/d/1sfr8biIKn22GNWqcyxdHzlFcR7aZ27fF/view","voice"]]],["The Museum as a Storyteller","English",[["شرح","https://drive.google.com/file/d/1Y4lh8BZvy5rw3HM1POPRvTpBuW06ulBP/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1rz9kmGcHag7pEwjxHpgR30iAJHjmH-nb/view","pdf"],["ريكورد","https://drive.google.com/file/d/1foVs15dXatW0fCbmHu3wzf4jAE1BGu8k/view","voice"]]],["The Viral Past","English",[["شرح","https://drive.google.com/file/d/1y_hO9fI3JbV3Aph71_2oHSuZYptky9NH/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1uaeFbYTcXvv_lrHmuS9v_aPt4QSpUNKO/view","pdf"],["ريكورد","https://drive.google.com/file/d/1YmImXKDw67zezBs4v7fD5h8XWPVw71Sf/view","voice"]]],["The Lost World: Chapter Two","English",[["شرح","https://drive.google.com/file/d/1Mn7DbWHpaDjvhXSVr7-dlIueEnlPeNWq/view","pdf"],["مذاكرة","https://drive.google.com/file/d/19ZM9ma2IHAYJAWGoj551Un8u4PcEZyqm/view","pdf"],["ريكورد","https://drive.google.com/file/d/1dBzx2Li359boSgNjLPEtifsmx4Pp6Ru3/view","voice"]]]],[]],[14,"الأحد 20 ديسمبر","2026-12-20","تاريخ","تاريخ ٥م · English ٩م",[["حركات التحرر الوطني ضد الاحتلال الفرنسي والإيطالي","تاريخ",[["شرح","https://drive.google.com/file/d/1gYnYIsovQzA3KqhbVi6fbl81nTZa8c3M/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1z3JJrBK-pQOCUPa_iX2Vsm2yQ-GprpuL/view","pdf"],["ريكورد","https://drive.google.com/file/d/1PgoGChb_osZMNOlA-_CeIEGUi0dtle8h/view","voice"]]],["حركات التحرر الوطني ضد الاحتلال البريطاني والإسباني","تاريخ",[["شرح","https://drive.google.com/file/d/1fNYJA4s-6o07naHV11-vufxkyFeaXgSv/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1VOwelYvFIuzikqH8iu2gvuEzrkR-Yq_F/view","pdf"],["ريكورد","https://drive.google.com/file/d/1DB6ngalR_PnHFyrHMrSLcOR9pld0SnGG/view","voice"]]]],[]],[15,"الاثنين 21 ديسمبر","2026-12-21","عربي","مدرسة ٨–١١ · مفيش دروس",[["نحو: المواقع الإعرابية الأساسية في الجملة الاسمية والفعلية","عربي",[["شرح","https://drive.google.com/file/d/18UsSmVetHZL78MNI3qfGvZYtPI2UbpHm/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1SMgKBpBqqr2AsduUeaUwNNuNZSe8r-Ut/view","pdf"],["ريكورد","https://drive.google.com/file/d/1nDFxX5iXXC19BrqkaItXqj5KtLvkt_v5/view","voice"]]],["بلاغة: الأسلوب الخبري والإنشائي","عربي",[["شرح","https://drive.google.com/file/d/1P9gfAvumJ_ZeA9tM-WpA5f5qnDx44bxc/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1MPYMV6hgAN4gBt3dvhmV8pEG5XmkjZqF/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Q-ZvQr5Wfomqq4d_1Ds3ifi6X2tsW-6E/view","voice"]]],["الإيجاز والإطناب","عربي",[["شرح","https://drive.google.com/file/d/1nh2P-B7ILoDdckuUe_CRaakG7jrN2o87/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1PEm-Evk6SuHviwbqg6RNqRmXArQGjq4f/view","pdf"],["ريكورد","https://drive.google.com/file/d/1sIMyHV9m9dJINYwfRNw4f3wjP9Y9Zz8S/view","voice"]]],["التجربة الشعرية","عربي",[["شرح","https://drive.google.com/file/d/1DZ16DXsqI65i4uU2Bjb7Mchc-lCPuiJZ/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1wgndD32b-ZgBiKSbHHC8M2NfIbOAp4a9/view","pdf"],["ريكورد","https://drive.google.com/file/d/197RldGfK9yLk37ebA-WbOB-pG9n3YtUA/view","voice"]]],["إملاء: الهمزة المتوسطة","عربي",[["شرح","https://drive.google.com/file/d/1rbvA_h9POp8OS12m0k-37dywcDgXk9pL/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1_z8QW2Y5Z-eR0GvekPVmVAWqZuRuizN3/view","pdf"],["ريكورد","https://drive.google.com/file/d/1un6fcdVlrKcDJ7-XSMYEDfrKfx82eQdg/view","voice"]]],["الهمزة المتطرفة","عربي",[["شرح","https://drive.google.com/file/d/1cDA9fkMCM-NtNmcUD1s4rwluAO7LVJvJ/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1r1jwCDK-edn-QQXAxHeI97kVNvljxwA_/view","pdf"],["ريكورد","https://drive.google.com/file/d/1zXIkv-L7t4FUQRIDNfqFcdoEITmhnG7K/view","voice"]]]],[]],[16,"الثلاثاء 22 ديسمبر","2026-12-22","فيزياء","فيزياء ٦:٣٠ · عربي ٨م",[["Wave Interference and Standing Waves","فيزياء",[["شرح","https://drive.google.com/file/d/1bmzbMBhToUATPZ3AtAsVKTxK1G_R1A1b/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1421LNccUxWP3XnMsYjWs-NYxnbk3WIsh/view","pdf"],["ريكورد","https://drive.google.com/file/d/1_DITowR9ekj2Ae0rBWfA6gyHPbbyy3CG/view","voice"]]],["Refraction of Waves","فيزياء",[["شرح","https://drive.google.com/file/d/1KPA0VzaIDdI2xO-AMfDHUOlogN2-oNz2/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1jUpNcTHIQ_ja0w7Z7y1h2f8LyexQCdyc/view","pdf"],["ريكورد","https://drive.google.com/file/d/1o6Xhck32LgBEaMl76A1RnPxhonV6YhY6/view","voice"]]]],[]],[17,"الأربعاء 23 ديسمبر","2026-12-23","تاريخ","تاريخ ٥م · English ٩م",[["مرتكزات الدور المصري إقليمياً ودولياً","تاريخ",[["شرح","https://drive.google.com/file/d/1ou1IVY1dqGCsfageNKjfvo3xrZyQEXRR/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1xlgiBDAiefILXuNOUlIIf2cm8Xs_ZpSg/view","pdf"],["ريكورد","https://drive.google.com/file/d/1ozqWwUHvZvTf3R9RGnljq2rGVrT5LSsp/view","voice"]]],["دور مصر في دعم حركات التحرر الوطني","تاريخ",[["شرح","https://drive.google.com/file/d/1UmQlH1EcLZz8Hh6XWy1fzBtb1WubqcCd/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1S9_CeQh51Y5Vzd53xiJVOooWucS75p1Q/view","pdf"],["ريكورد","https://drive.google.com/file/d/1yoZO_3C-KK26-wNY8dzg-GTZEDtJ5VCQ/view","voice"]]]],[]],[18,"الخميس 24 ديسمبر","2026-12-24","English","مدرسة ٨–١١ · فيزياء ٥م",[["Unit 3: Social Media and Historical Events","English",[["شرح","https://drive.google.com/file/d/1VJfFDcRITEvPdVdyOJ5kyzvZSnnvs2oV/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1jypzSm1w4XLnyeb0lrfwLhDFjvrm56lB/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Tcbn56a-IJ9g_hVc39oJkHGWuGpSYCYX/view","voice"]]],["Unit 4: Food Waste","English",[["شرح","https://drive.google.com/file/d/1bXLAzr0CudunwHL3YGNxlrlNkGQxbLzY/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1OOwNeW3R5N2Y9lLpuCWn_Y_4S-y-Zfe5/view","pdf"],["ريكورد","https://drive.google.com/file/d/1z_GjTIsE0b49hhkINaFqmWSLPR2HJ0Ju/view","voice"]]],["Beyond the Brand","English",[["شرح","https://drive.google.com/file/d/11ItaQCpvHa0Ebc4F5OyNerpB-xtLP0Jx/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1Ly_NvRGe-89_lFNsMS_F-K27yTYPfz38/view","pdf"],["ريكورد","https://drive.google.com/file/d/1kqo-ZH-Jp-pY0TBs1n97Hodpk_n8fMIm/view","voice"]]],["Digital Consumption","English",[["شرح","https://drive.google.com/file/d/12IjVxAxd7nk95hiGZCaxraHHKP2t2If2/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1JVVKwN0zf4NXGqaqVjKBs5iIrXXeJiNh/view","pdf"],["ريكورد","https://drive.google.com/file/d/1IozY_bUxV9NeEKTTIsJM98ihITCALjPh/view","voice"]]],["Black Friday and Sales Culture","English",[["شرح","https://drive.google.com/file/d/1bVbMu8KFeEnwQcrYzenh1V3uG4Y3gZxW/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1eaeCqg52w8HqlT7VB-rxBHKD0wgcIxjs/view","pdf"],["ريكورد","https://drive.google.com/file/d/1z3qYbVK7428oEMk5_RmKwU9s0a7pCbmv/view","voice"]]],["The Lost World: Chapter Three","English",[["شرح","https://drive.google.com/file/d/1olRt6jMwUJesGliI0yNZ_JvsG77RxP-w/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1fGxAKaNYRKBJcJw_WhIPyo6e11tyFcfw/view","pdf"],["ريكورد","https://drive.google.com/file/d/19cVmhVBDFDFwascG1Xpz54Qlwk-QoK0v/view","voice"]]]],[]],[19,"الجمعة 25 ديسمبر","2026-12-25","عربي","مفيش دروس",[["إملاء: همزتا الوصل والقطع","عربي",[["شرح","https://drive.google.com/file/d/1hxVeWlhN5Cr7cXnMpG22sehiRubRXnSF/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1GCN7txEf3iXgdAwgTHJqwUZT0RjL7Deb/view","pdf"],["ريكورد","https://drive.google.com/file/d/1158ntpBmQepEKEw1dcuJD4iYDjrpdG85/view","voice"]]],["التاء المربوطة والتاء المفتوحة والهاء","عربي",[["شرح","https://drive.google.com/file/d/1bTQVXupMEFkHLDCP4oOnRg78Nay07AS-/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1jHYKgkJagcer2ANM8g5x9--6aJ9BICxH/view","pdf"],["ريكورد","https://drive.google.com/file/d/1xaKrKg1V2odbFmGkRFcNC0IDOpXqs8ho/view","voice"]]],["قصة: حكايات الغريب","عربي",[["شرح","https://drive.google.com/file/d/1dXmX8LFRhfUFXc_uUs6aRZyPB3mezMdS/view","pdf"],["مذاكرة","https://drive.google.com/file/d/13cCbD2ZYOk6wx6Yj18wHXnBnIP90UOjX/view","pdf"],["ريكورد","https://drive.google.com/file/d/1eV8Pu7cGCH4Vw-cT_gJqwVsYECE96tti/view","voice"]]],["عودة الروح","عربي",[["شرح","https://drive.google.com/file/d/1jSF6XLtRrqJOwwNyOIOwkJrQpZTRlAmF/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1grmrUacU_8cs78okwFSShuKBMLUfcxhd/view","pdf"],["ريكورد","https://drive.google.com/file/d/1WKdZX0IOLT6OO2-UsLlQwVUc1C-L6nzc/view","voice"]]],["كفاح طيبة","عربي",[["شرح","https://drive.google.com/file/d/13n76vXiG-cGTUbMlt8wV9nQC4anWXaWF/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1dZfgSegoQPNgxP2nEUBS8rGOpGy-HWes/view","pdf"],["ريكورد","https://drive.google.com/file/d/1CdxUXzn-m67RyaU5YK44M6m9deyBRxMu/view","voice"]]],["الأرض","عربي",[["شرح","https://drive.google.com/file/d/15JkRgIP-4vDqdHpQ4GykEilD17JfF58p/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1LPrgoaFASNTcGx6-KKd6HZvW-ibVHlvN/view","pdf"],["ريكورد","https://drive.google.com/file/d/1lMrx4FoM5DWAOQHwmihjJ_kUahgpTZoD/view","voice"]]]],[]],[20,"السبت 26 ديسمبر","2026-12-26","فيزياء","عربي ١٠ص + محاضرة جديدة",[["Interference of Sound","فيزياء",[["شرح","https://drive.google.com/file/d/1U9JG3Cwuz66EbHVqZfedd2ebUZavosRD/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1Hlj0bhR8_Z9wwMIdfnIto2FHZvX7rulg/view","pdf"],["ريكورد","https://drive.google.com/file/d/1vr9hOWPcRi_JI9H_uEbdT52gn-nI9DME/view","voice"]]],["The Doppler Effect","فيزياء",[["شرح","https://drive.google.com/file/d/1rNPMCrdQgZZz7nlRHDecke4oxqWZBq_S/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1yAcd6hI5vpxN6qZp-tRV4howIUIVMjtl/view","pdf"],["ريكورد","https://drive.google.com/file/d/1f-LWFBCsfmRMAWOkq9eIxR0zU19jhRya/view","voice"]]],["Refraction and Total Internal Reflection of Light","فيزياء",[["شرح","https://drive.google.com/file/d/1VLjg7vXTgDuUkWV-JgJr74ialDPol1p4/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1Bhv3w0u31ZmPpopV2Oly99XSR5-rqtE2/view","pdf"],["ريكورد","https://drive.google.com/file/d/1N8foHk7Bhz37cntxKPV5VaoazOeVWH8v/view","voice"]]]],[]],[21,"الأحد 27 ديسمبر","2026-12-27","English","تاريخ ٥م · English ٩م",[["Consolidation Review B (Units 3–4)","English",[["شرح","https://drive.google.com/file/d/1OwJ8YHa5LJR6YmyimpPs_3m1-58kr_ul/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1q49052wn3gxotdLCoSg2Zrr0D8dpxSAL/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Qtz_NQDvdE7b4NZpB98xNj6bERWlQjYR/view","voice"]]],["Unit 5: The Climate Crisis","English",[["شرح","https://drive.google.com/file/d/1mCXQ5jeUjPSIrY0pxY7R40YKZyp7DaAt/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1G7tytVpw73mnJmymSAXlZlXfuWry9_0F/view","pdf"],["ريكورد","https://drive.google.com/file/d/1WdU-Mf5wyPfzxpMmHc8HnilRx5wY0Ve_/view","voice"]]],["Renewable Energy: Powering a Sustainable Future","English",[["شرح","https://drive.google.com/file/d/1HJHX_z0THBLBsNVsTFDLIE66cCcUAKTK/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1VI5zagPiw9moMVAFyWrXRLa1PzC-vEHz/view","pdf"],["ريكورد","https://drive.google.com/file/d/131deAPZ5EtnCac15GbLxTLpN3MeFP1L0/view","voice"]]],["Greening Projects in Egypt","English",[["شرح","https://drive.google.com/file/d/13EsWenhsKM5_fMmkrhM3jIIDX3spn1do/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1eHW0tcrMwcOQ6gnn_6htOMNFADmHPpXa/view","pdf"],["ريكورد","https://drive.google.com/file/d/1cTT4p7Z7YmNuXIZFGnfl6zoNDcGD3YFH/view","voice"]]],["Individual and Collective Actions","English",[["شرح","https://drive.google.com/file/d/1yELBq4HKOC3TgDRK8b_XzLdMyFOLGDzT/view","pdf"],["مذاكرة","https://drive.google.com/file/d/177glnPsRdmOu90ii1nNk9jyhDICq6fx-/view","pdf"],["ريكورد","https://drive.google.com/file/d/1md4oR-SHWlGMgjy7ql929ZWqO6vhQbGH/view","voice"]]]],[]],[22,"الاثنين 28 ديسمبر","2026-12-28","عربي","مدرسة ٨–١١ · مفيش دروس",[["قصة: شمس وليل","عربي",[["شرح","https://drive.google.com/file/d/1F0s7bv8vLfKs3OtOet2OuVupXzWUYTBv/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1-_PGq84ocJhFuy1RUKQzTEYdsHrm_AeB/view","pdf"],["ريكورد","https://drive.google.com/file/d/17scJGgXkObrrA-pC-2uGXUG-sUkLai0Z/view","voice"]]],["العبرات","عربي",[["شرح","https://drive.google.com/file/d/1or8TBlhuxZ5OauzFxVc_3VZmod_3MgrE/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1nAif2xIYYdT0vplyqwePgkVpTx7iT1SN/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Bp-z1cQZTBlFHnVI7zIhqn-ggmN5U4IL/view","voice"]]],["وا إسلاماه","عربي",[["شرح","https://drive.google.com/file/d/10FEem6CNslw3yITY69F36yAHJ8gJpvMt/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1YDGd7CLNzcwFxntXSMzwGbuflAzHeL_9/view","pdf"],["ريكورد","https://drive.google.com/file/d/1gFL43Yi-rRQjB1IuZP6sqEreKVKuZeGc/view","voice"]]],["عبقرية عمر","عربي",[["شرح","https://drive.google.com/file/d/1aMwrVA8gXkS_nCDWiNc9ZVpbFEGspQw7/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1QEZ0mZ8NzOFhsUeGSEHc8yhlFBid6s6g/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Q3EWXp_E0jImo8u_If41nUPfq7iJhaaQ/view","voice"]]],["رجل تحت الصفر","عربي",[["شرح","https://drive.google.com/file/d/1iWUtXp0UbGO39vQALfafdpGT9jp5oewM/view","pdf"],["مذاكرة","https://drive.google.com/file/d/166Qlcl-OE-QESPpCvp-92Rfg9IqZDt5N/view","pdf"],["ريكورد","https://drive.google.com/file/d/1-_oo3lheAyVFzkNghxCZZkiKrCc1T5j7/view","voice"]]],["صح النوم","عربي",[["شرح","https://drive.google.com/file/d/1Ld8ZuTK5h5SLjjB1DqZAla4WEVsjMzWq/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1J1IA_E1XOhvUX86S82S2xqbOUM3_hscT/view","pdf"],["ريكورد","https://drive.google.com/file/d/1Qwv4hMe7YXFKyFZQrI6Qg4od36oodgD6/view","voice"]]]],[]],[23,"الثلاثاء 29 ديسمبر","2026-12-29","فيزياء","فيزياء ٦:٣٠ · عربي ٨م",[["Lenses and Images","فيزياء",[["شرح","https://drive.google.com/file/d/1uyq1MRH58WsLreKM0zPbf2VQxTuXF0dS/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1jnqnCYf4pQG_7eDA2iAuJDXbCAMNDEdD/view","pdf"],["ريكورد","https://drive.google.com/file/d/10jGGaZLmPRdFlja3Y8A8OhNXhIiWvnzb/view","voice"]]],["Young's Double-Slit Experiment","فيزياء",[["شرح","https://drive.google.com/file/d/159jhH3UPGGMFSEyJWdPGJTqkCndvOZRR/view","pdf"],["مذاكرة","https://drive.google.com/file/d/1csGqEGLaIG2hJn1lInub2JDcKSs6f61B/view","pdf"],["ريكورد","https://drive.google.com/file/d/18VxEtepDEy07QdS27QmUdYgMeXsbkgUp/view","voice"]]]],[]]],"links":[["Plan December - 23 Days Rotation (Dec 7-29)","https://drive.google.com/file/d/11JBxFcV_EZGWHM5Ez_M0T8OjmAUQCx5R/view","pdf"],["Study library, all four subjects, first term","https://drive.google.com/drive/folders/1-BOPQRb4D-I5j_qVBTvngpm9vNo8w4Xm","folder"],["Curriculum Map - Term 1 (خريطة المنهج)","https://drive.google.com/file/d/1tQSHJXDUz6M6AcCtfNzQEorQODVnB5Ly/view","pdf"]],"term":[["00 سجل التاريخ - الترم الأول (ريكورد مفصل)","https://drive.google.com/file/d/13xZj3OZrCyKKjbrafJ6-sqEgTXh1RtmR/view","pdf"],["00 سجل التاريخ - الترم الأول (ريكورد صوتي)","https://drive.google.com/file/d/1qkrwfo8Nmb4wLIYcn7BU11UFT8wbkkmp/view","voice"],["01 Explanation (ملف شرح)","https://drive.google.com/file/d/18sJn64l1Sm53F1wsOBJ12XYYU2p3LD0F/view","pdf"],["02 Study file (ملف مذاكرة)","https://drive.google.com/file/d/1UEv2a88Z1c3On2Wrv1FORQGMZWVf3NLg/view","pdf"],["04 Voice explanation","https://drive.google.com/file/d/1S5FvvzMPeygjy_9w5UF93t-kKndE-pSR/view","voice"],["01 Term 1 Revision (مراجعة شاملة)","https://drive.google.com/file/d/1XQ91Jh1kxhZEgCuSi__UrqE1Q7I3XkUx/view","pdf"],["03 Term 1 Revision voice","https://drive.google.com/file/d/1-djkVlUQhji8hkpwOuLBxtQtBXjmQ6DL/view","voice"]]};
 const KEY = 'zizo-plan.v1';
 const TINTS = ['#9DBEFF','#9FE6D8','#C9B6FF','#FFD59E','#FFB3C7','#A8E6A1','#9AD8FF','#E7C79C'];
 const ACCENT = '#9DBEFF';
+const ICON_NOTE = "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3.5h8l4 4V20a1 1 0 01-1 1H6a1 1 0 01-1-1V4.5a1 1 0 011-1z\"/><path d=\"M14 3.5V8h4\"/></svg>";
+const ICON_CHECK_CIRCLE = "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.2\"/><path d=\"M8 12.4l2.6 2.6L16 9.6\"/></svg>";
 
 function subjectColor(s){
   if(!s || !s.trim()) return ACCENT;
@@ -244,11 +392,9 @@ function alpha(hex, a){
   return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',' + a + ')';
 }
 
-// ---- state: localStorage when the browser allows it, memory otherwise ----
 let store = null;
 try {
-  const probe = '__probe'; localStorage.setItem(probe, '1'); localStorage.removeItem(probe);
-  store = localStorage;
+  localStorage.setItem('__p','1'); localStorage.removeItem('__p'); store = localStorage;
 } catch (e) { store = null; }
 const mem = {};
 function readState(){
@@ -261,23 +407,21 @@ function writeState(s){
 }
 
 const DAYS = PLAN.days;
-function todayIndex(){
+const TODAY = (function(){
   const now = new Date(); now.setHours(0,0,0,0);
   for (let i = 0; i < DAYS.length; i++){
-    const d = new Date(DAYS[i][2] + 'T00:00:00');
-    if (d.getTime() === now.getTime()) return i;
+    if (new Date(DAYS[i][2] + 'T00:00:00').getTime() === now.getTime()) return i;
   }
   for (let i = 0; i < DAYS.length; i++){
-    const d = new Date(DAYS[i][2] + 'T00:00:00');
-    if (d.getTime() >= now.getTime()) return i;
+    if (new Date(DAYS[i][2] + 'T00:00:00').getTime() >= now.getTime()) return i;
   }
   return DAYS.length - 1;
-}
+})();
 
 let state = readState();
 if (!state.done) state.done = {};
 let dayIndex = (typeof state.day === 'number' && state.day >= 0 && state.day < DAYS.length)
-  ? state.day : todayIndex();
+  ? state.day : TODAY;
 
 const keyOf = (di, ti) => 'd' + DAYS[di][0] + 't' + ti;
 const isDone = (di, ti) => !!state.done[keyOf(di, ti)];
@@ -286,15 +430,45 @@ const totalTasks = DAYS.reduce((n, d) => n + d[5].length, 0);
 const totalDone = () => DAYS.reduce((n, _d, di) => n + dayDone(di), 0);
 const allDoneOf = di => DAYS[di][5].length > 0 && dayDone(di) >= DAYS[di][5].length;
 
-function streak(){
-  const t = todayIndex();
+function streak(from){
   let n = 0;
-  for (let i = t; i >= 0; i--){ if (allDoneOf(i)) n++; else break; }
+  for (let i = from; i >= 0; i--){ if (allDoneOf(i)) n++; else break; }
   return n;
 }
-
+function bestStreak(){
+  let best = 0, run = 0;
+  for (let i = 0; i < DAYS.length; i++){
+    if (allDoneOf(i)) { run++; best = Math.max(best, run); } else run = 0;
+  }
+  return best;
+}
 const $ = id => document.getElementById(id);
 
+/* ---------- views ---------- */
+function showView(name){
+  ['today','plan','progress'].forEach(v => { $('v-' + v).hidden = (v !== name); });
+  document.body.dataset.view = name;
+  document.querySelectorAll('.bar-tabs button').forEach(b => {
+    const on = b.dataset.view === name;
+    b.classList.toggle('on', on);
+    const dot = b.querySelector('.dot');
+    if (on && !dot){ const d = document.createElement('i'); d.className = 'dot'; b.appendChild(d); }
+    if (!on && dot) dot.remove();
+  });
+  if (name === 'today') renderToday();
+  if (name === 'plan') renderPlan();
+  if (name === 'progress') renderProgress();
+  window.scrollTo({top:0, behavior:'auto'});
+  try { history.replaceState(null, '', '#' + name); } catch (e) {}
+}
+document.querySelectorAll('.bar-tabs button').forEach(b => {
+  b.onclick = () => showView(b.dataset.view);
+});
+document.querySelectorAll('[data-view]').forEach(b => {
+  if (b.classList.contains('back')) b.onclick = () => showView(b.dataset.view);
+});
+
+/* ---------- today ---------- */
 function renderStrip(){
   const strip = $('strip');
   strip.innerHTML = '';
@@ -305,10 +479,10 @@ function renderStrip(){
     b.setAttribute('aria-selected', i === dayIndex ? 'true' : 'false');
     b.textContent = d[1];
     if (allDoneOf(i)){
-      const s = document.createElement('span');
-      s.className = 'tick'; s.textContent = '✓'; b.appendChild(s);
+      const s = document.createElement('span'); s.className = 'tick'; s.textContent = '✓';
+      b.appendChild(s);
     }
-    b.onclick = () => { dayIndex = i; save(); render(); };
+    b.onclick = () => { dayIndex = i; save(); renderToday(); };
     strip.appendChild(b);
     if (i === dayIndex) requestAnimationFrame(() => b.scrollIntoView({block:'nearest', inline:'center'}));
   });
@@ -318,24 +492,23 @@ function linkRow(label, url, big){
   const a = document.createElement('a');
   a.className = 'linkrow' + (big ? ' big' : '');
   a.href = url; a.target = '_blank'; a.rel = 'noopener';
-  a.innerHTML = ICON_NOTE + '<span></span>';
+  a.innerHTML = ICON_NOTE + '<span dir="auto"></span>';
   a.querySelector('span').textContent = label;
   return a;
 }
 
-function render(){
+function renderToday(){
   const d = DAYS[dayIndex];
   const subject = d[3] || ('يوم ' + d[0]);
   const color = subjectColor(d[3]);
   const tasks = d[5];
   const done = dayDone(dayIndex);
   const total = tasks.length;
-  const isToday = dayIndex === todayIndex();
+  const isToday = dayIndex === TODAY;
 
   $('dateline').textContent = (d[1] || ('يوم ' + d[0])) + (isToday ? '  ·  النهاردة' : '');
   $('subject').textContent = subject;
-  const kick = 'يوم ' + d[0] + ' من ' + DAYS.length + (d[4] ? ' · ' + d[4] : '');
-  $('kicker').textContent = kick;
+  $('kicker').textContent = 'يوم ' + d[0] + ' من ' + DAYS.length + (d[4] ? ' · ' + d[4] : '');
   $('kicker').style.color = alpha(color, .95);
   $('heroCount').textContent = done + ' / ' + total;
   $('heroBar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
@@ -350,48 +523,39 @@ function render(){
   box.innerHTML = '';
   $('taskCount').textContent = done + ' من ' + total;
   if (!tasks.length){
-    const p = document.createElement('p');
-    p.className = 'empty'; p.textContent = 'اليوم ده مفيهوش مهام';
-    box.appendChild(p);
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'اليوم ده مفيهوش مهام'; box.appendChild(p);
   }
   tasks.forEach((t, ti) => {
-    if (ti > 0){
-      const hr = document.createElement('div'); hr.className = 'divider'; box.appendChild(hr);
-    }
+    if (ti > 0){ const hr = document.createElement('div'); hr.className = 'divider'; box.appendChild(hr); }
     const row = document.createElement('div');
     row.className = 'task' + (isDone(dayIndex, ti) ? ' done' : '');
     row.setAttribute('role', 'checkbox');
     row.setAttribute('aria-checked', isDone(dayIndex, ti) ? 'true' : 'false');
     row.tabIndex = 0;
-
     const check = document.createElement('div');
     check.className = 'check';
     check.innerHTML = ICON_CHECK_CIRCLE;
     check.querySelector('svg').style.color = isDone(dayIndex, ti)
       ? alpha(subjectColor(t[1]), .95) : 'rgba(255,255,255,.25)';
     row.appendChild(check);
-
     const col = document.createElement('div');
     col.className = 'col';
     const title = document.createElement('p');
     title.className = 't'; title.textContent = t[0];
     col.appendChild(title);
-    if (t[2] && t[2].length){
-      t[2].forEach(l => col.appendChild(linkRow(l[0], l[1], false)));
-    }
+    (t[2] || []).forEach(l => col.appendChild(linkRow(l[0], l[1], false)));
     row.appendChild(col);
-
     const toggle = () => {
       const k = keyOf(dayIndex, ti);
       if (state.done[k]) delete state.done[k]; else state.done[k] = 1;
-      save(); render();
+      save(); renderToday();
     };
     row.onclick = e => { if (e.target.closest('a')) return; toggle(); };
     row.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); } };
     box.appendChild(row);
   });
 
-  // the day's own links
   const dl = $('dayLinks');
   dl.innerHTML = '';
   const dayLinks = d[6] || [];
@@ -401,61 +565,267 @@ function render(){
     dl.appendChild(linkRow(l[0], l[1], true));
   });
 
-  // the plan's own files
+  if (PLAN.note){ $('noteCard').hidden = false; $('noteBody').textContent = PLAN.note; }
+
+  $('pAll').textContent = totalDone() + ' / ' + totalTasks;
+  $('pDay').textContent = done + ' / ' + total;
+  const st = streak(TODAY);
+  $('pStreak').textContent = st > 0 ? String(st) : '—';
+  $('foot').textContent = store ? '' : 'الحفظ في المتصفح مش متاح هنا — العلامات بتفضل لحد ما تقفل الصفحة.';
+  renderStrip();
+}
+
+/* ---------- plan ---------- */
+function renderPlan(){
+  const map = $('map');
+  map.innerHTML = '';
+  DAYS.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.className = (i === TODAY ? 'is-today' : '');
+    b.setAttribute('aria-label', 'يوم ' + d[0] + ' · ' + (d[3] || ''));
+    const dot = document.createElement('b');
+    const f = d[5].length ? dayDone(i) / d[5].length : 0;
+    if (f > 0.001) dot.style.background = alpha(ACCENT, 0.30 + 0.65 * Math.min(1, f));
+    b.appendChild(dot);
+    b.onclick = () => { dayIndex = i; save(); showView('today'); };
+    map.appendChild(b);
+  });
+  const td = DAYS[TODAY];
+  $('mapToday').textContent = 'النهاردة: يوم ' + td[0] + (td[3] ? ' · ' + td[3] : '');
+
+  const all = $('allDays');
+  all.innerHTML = '';
+  DAYS.forEach((d, i) => {
+    if (i > 0){ const hr = document.createElement('div'); hr.className = 'divider'; all.appendChild(hr); }
+    const row = document.createElement('button');
+    row.className = 'dayrow';
+    const col = document.createElement('div');
+    col.className = 'col';
+    const s = document.createElement('p'); s.className = 's';
+    s.textContent = d[3] || ('يوم ' + d[0]);
+    const m = document.createElement('p'); m.className = 'm';
+    m.textContent = 'يوم ' + d[0] + (d[4] ? ' · ' + d[4] : '');
+    col.appendChild(s); col.appendChild(m);
+    const c = document.createElement('span'); c.className = 'c';
+    const done = dayDone(i), tot = d[5].length;
+    c.textContent = done + '/' + tot;
+    c.style.color = (tot > 0 && done >= tot) ? alpha(subjectColor(d[3]), .95) : 'rgba(255,255,255,.53)';
+    row.appendChild(col); row.appendChild(c);
+    row.onclick = () => { dayIndex = i; save(); showView('today'); };
+    all.appendChild(row);
+  });
+
   const pl = $('planLinks');
   pl.innerHTML = '';
   PLAN.links.concat(PLAN.term || []).forEach((l, i) => {
     if (i > 0){ const hr = document.createElement('div'); hr.className = 'divider'; pl.appendChild(hr); }
     pl.appendChild(linkRow(l[0], l[1], true));
   });
-
-  if (PLAN.note){ $('noteCard').hidden = false; $('noteBody').textContent = PLAN.note; }
-
-  $('pAll').textContent = totalDone() + ' / ' + totalTasks;
-  $('pDay').textContent = done + ' / ' + total;
-  const st = streak();
-  $('pStreak').textContent = st > 0 ? String(st) : '—';
-  $('foot').textContent = store ? '' : 'الحفظ في المتصفح مش متاح هنا — العلامات بتفضل لحد ما تقفل الصفحة.';
-
-  renderStrip();
+  renderSearch();
 }
 
-function save(){
-  state.day = dayIndex;
-  writeState(state);
+function norm(s){
+  return (s || '').toLowerCase()
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
 }
 
-$('prev').onclick = () => { if (dayIndex > 0){ dayIndex--; save(); render(); } };
-$('next').onclick = () => { if (dayIndex < DAYS.length - 1){ dayIndex++; save(); render(); } };
-$('goToday').onclick = () => { dayIndex = todayIndex(); save(); render(); scrollTo({top:0, behavior:'smooth'}); };
-$('goLinks').onclick = () => $('planCard').scrollIntoView({behavior:'smooth', block:'center'});
+function renderSearch(){
+  const q = norm($('q').value.trim());
+  const card = $('searchCard'), box = $('searchResults');
+  box.innerHTML = '';
+  if (!q){ card.hidden = true; return; }
+  card.hidden = false;
+  const hits = [];
+  DAYS.forEach((d, i) => {
+    const tasks = d[5].filter(t => norm(t[0]).includes(q) || norm(t[1]).includes(q));
+    const inLinks = (d[6] || []).concat(...d[5].map(t => t[2] || []))
+      .filter(l => norm(l[0]).includes(q));
+    if (norm(d[3]).includes(q) || norm(d[4]).includes(q) || tasks.length || inLinks.length){
+      hits.push({i, d, tasks, inLinks});
+    }
+  });
+  if (!hits.length){
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'مفيش حاجة بالاسم ده.'; box.appendChild(p); return;
+  }
+  hits.slice(0, 12).forEach((h, k) => {
+    if (k > 0){ const hr = document.createElement('div'); hr.className = 'divider'; box.appendChild(hr); }
+    const row = document.createElement('button');
+    row.className = 'dayrow';
+    const col = document.createElement('div'); col.className = 'col';
+    const s = document.createElement('p'); s.className = 's';
+    s.textContent = (h.d[3] || ('يوم ' + h.d[0])) + ' · يوم ' + h.d[0];
+    const m = document.createElement('p'); m.className = 'm';
+    m.textContent = h.tasks.length ? h.tasks.map(t => t[0]).slice(0, 2).join(' · ')
+      : (h.d[4] || h.d[1]);
+    col.appendChild(s); col.appendChild(m);
+    row.appendChild(col);
+    row.onclick = () => { dayIndex = h.i; save(); showView('today'); };
+    box.appendChild(row);
+  });
+}
+
+/* ---------- progress ---------- */
+function renderProgress(){
+  const doneAll = totalDone();
+  const left = Math.max(0, totalTasks - doneAll);
+  const daysLeft = Math.max(0, DAYS.length - (TODAY + 1));
+  $('leftBig').textContent = left + ' مهمة';
+  let line;
+  if (!totalTasks) line = 'الخطة لسه مش محمّلة.';
+  else if (!left) line = 'خلصت الخطة كلها يا زيزو.';
+  else if (!daysLeft) line = 'والمنهج بيقفل النهاردة.';
+  else {
+    const perDay = Math.ceil(left / Math.max(1, daysLeft));
+    line = 'على ' + (daysLeft + 1) + ' يوم فاضل · يعني ' + perDay + ' في اليوم.';
+  }
+  $('leftLine').textContent = line;
+  $('allBar').style.width = (totalTasks ? Math.round(doneAll / totalTasks * 100) : 0) + '%';
+  $('allBar').style.background = alpha(ACCENT, .92);
+  $('allCount').textContent = doneAll + ' من ' + totalTasks + ' خلصوا';
+
+  // late work: undone tasks on days before today
+  const late = [];
+  for (let i = 0; i < TODAY; i++){
+    DAYS[i][5].forEach((t, ti) => { if (!isDone(i, ti)) late.push({i, ti, t}); });
+  }
+  const lc = $('lateCard'), ll = $('lateList');
+  ll.innerHTML = '';
+  lc.hidden = late.length === 0;
+  late.slice(0, 8).forEach((it, k) => {
+    if (k > 0){ const hr = document.createElement('div'); hr.className = 'divider'; ll.appendChild(hr); }
+    const row = document.createElement('div');
+    row.className = 'task';
+    row.style.cursor = 'default';
+    const col = document.createElement('div'); col.className = 'col';
+    col.style.marginInlineStart = '0';
+    const t = document.createElement('p'); t.className = 't'; t.textContent = it.t[0];
+    const m = document.createElement('p'); m.className = 'm';
+    m.textContent = 'يوم ' + DAYS[it.i][0] + (DAYS[it.i][3] ? ' · ' + DAYS[it.i][3] : '');
+    col.appendChild(t); col.appendChild(m);
+    row.appendChild(col);
+    const act = document.createElement('button');
+    act.textContent = 'خلّصتها';
+    act.style.cssText = 'background:none;border:0;color:' + alpha(ACCENT, 1) +
+      ';font:500 12px "Plex Arabic",sans-serif;cursor:pointer;padding:6px 10px';
+    act.onclick = () => {
+      state.done[keyOf(it.i, it.ti)] = 1;
+      save(); renderProgress();
+    };
+    row.appendChild(act);
+    ll.appendChild(row);
+  });
+  if (late.length > 8){
+    const more = document.createElement('p'); more.className = 'empty';
+    more.textContent = 'و ' + (late.length - 8) + ' غيرهم';
+    ll.appendChild(more);
+  }
+
+  $('nStreak').textContent = streak(TODAY);
+  $('nBest').textContent = bestStreak();
+  $('nDone').textContent = doneAll;
+
+  // last 14 days: tasks finished per day
+  const byDate = {};
+  DAYS.forEach((d, i) => { byDate[d[2]] = dayDone(i); });
+  const vals = [];
+  const todayDate = new Date(DAYS[TODAY][2] + 'T00:00:00');
+  for (let k = 13; k >= 0; k--){
+    const dt = new Date(todayDate.getTime() - k * 86400000);
+    const iso = dt.toISOString().slice(0, 10);
+    vals.push(byDate[iso] || 0);
+  }
+  const max = Math.max(1, ...vals);
+  const bars = $('bars');
+  bars.innerHTML = '';
+  vals.forEach(v => {
+    const slot = document.createElement('div');
+    const bar = document.createElement('i');
+    bar.style.height = v > 0 ? Math.max(3, Math.round(68 * v / max)) + 'px' : '0px';
+    slot.appendChild(bar);
+    bars.appendChild(slot);
+  });
+  const week = vals.slice(7).reduce((a, b) => a + b, 0);
+  $('barsCaption').textContent = 'النهاردة ' + vals[13] + ' مهمة · امبارح ' + vals[12] +
+    ' · الأسبوع ده ' + week + ' مهمة';
+
+  // subjects
+  const subs = {};
+  DAYS.forEach((d, i) => d[5].forEach((t, ti) => {
+    const s = t[1] || d[3] || '—';
+    if (!subs[s]) subs[s] = {done: 0, total: 0};
+    subs[s].total++;
+    if (isDone(i, ti)) subs[s].done++;
+  }));
+  const sbox = $('subjects');
+  sbox.innerHTML = '';
+  Object.keys(subs).forEach((s, k) => {
+    if (k > 0){ const hr = document.createElement('div'); hr.className = 'divider'; sbox.appendChild(hr); }
+    const wrap = document.createElement('div'); wrap.className = 'subj';
+    const line = document.createElement('div'); line.className = 'sline';
+    const name = document.createElement('span'); name.className = 'name'; name.textContent = s;
+    const num = document.createElement('span'); num.className = 'num';
+    num.textContent = subs[s].done + '/' + subs[s].total;
+    num.style.color = alpha(subjectColor(s), .95);
+    line.appendChild(name); line.appendChild(num);
+    const bar = document.createElement('div'); bar.className = 'bar thin';
+    const fill = document.createElement('i');
+    fill.style.width = Math.round(subs[s].done / subs[s].total * 100) + '%';
+    fill.style.background = alpha(subjectColor(s), .92);
+    bar.appendChild(fill);
+    wrap.appendChild(line); wrap.appendChild(bar);
+    sbox.appendChild(wrap);
+  });
+
+  // log: last 10 days
+  const log = $('log');
+  log.innerHTML = '';
+  let shown = 0;
+  for (let i = DAYS.length - 1; i >= 0 && shown < 10; i--){
+    const d = DAYS[i], done = dayDone(i);
+    if (done === 0 && d[5].length === 0) continue;
+    const row = document.createElement('div'); row.className = 'logrow';
+    const l = document.createElement('span'); l.className = 'd';
+    l.textContent = 'يوم ' + d[0] + (d[3] ? ' · ' + d[3] : '');
+    const n = document.createElement('span'); n.className = 'n';
+    n.textContent = done + '/' + d[5].length;
+    n.style.color = done > 0 ? alpha(ACCENT, .9) : 'rgba(255,255,255,.4)';
+    row.appendChild(l); row.appendChild(n);
+    log.appendChild(row);
+    shown++;
+  }
+  if (!shown){ const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'لسه مفيش سجل.'; log.appendChild(p); }
+}
+
+/* ---------- wiring ---------- */
+function save(){ state.day = dayIndex; writeState(state); }
+$('prev').onclick = () => { if (dayIndex > 0){ dayIndex--; save(); renderToday(); } };
+$('next').onclick = () => { if (dayIndex < DAYS.length - 1){ dayIndex++; save(); renderToday(); } };
+$('goToday').onclick = () => { dayIndex = TODAY; save(); showView('today'); };
+$('goPlan').onclick = () => showView('plan');
 $('pill').onclick = () => {
   const all = allDoneOf(dayIndex);
   DAYS[dayIndex][5].forEach((_t, ti) => {
     const k = keyOf(dayIndex, ti);
     if (all) delete state.done[k]; else state.done[k] = 1;
   });
-  save(); render();
+  save(); renderToday();
 };
-document.querySelectorAll('.bar-tabs button').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('.bar-tabs button').forEach(x => { x.classList.remove('on'); const d = x.querySelector('.dot'); if (d) d.remove(); });
-    b.classList.add('on');
-    const dot = document.createElement('i'); dot.className = 'dot'; b.appendChild(dot);
-    const go = b.dataset.go;
-    if (go === 'today'){ dayIndex = todayIndex(); save(); render(); scrollTo({top:0, behavior:'smooth'}); }
-    if (go === 'plan') $('planCard').scrollIntoView({behavior:'smooth', block:'center'});
-    if (go === 'pulse') $('pulseCard').scrollIntoView({behavior:'smooth', block:'center'});
-  };
-});
+$('toggleAll').onclick = () => $('pill').click();
+$('q').oninput = renderSearch;
 document.addEventListener('keydown', e => {
   if (e.target.closest('input,textarea')) return;
-  if (e.key === 'ArrowLeft'){ if (dayIndex < DAYS.length - 1){ dayIndex++; save(); render(); } }
-  if (e.key === 'ArrowRight'){ if (dayIndex > 0){ dayIndex--; save(); render(); } }
-  if (e.key === 't' || e.key === 'T'){ dayIndex = todayIndex(); save(); render(); }
+  if ($('v-today').hidden) return;
+  if (e.key === 'ArrowLeft'){ if (dayIndex < DAYS.length - 1){ dayIndex++; save(); renderToday(); } }
+  if (e.key === 'ArrowRight'){ if (dayIndex > 0){ dayIndex--; save(); renderToday(); } }
+  if (e.key === 't' || e.key === 'T'){ dayIndex = TODAY; save(); renderToday(); }
 });
 
-render();
+document.body.dataset.view = 'today';
+const initial = (location.hash || '').replace('#', '');
+showView(['today','plan','progress'].includes(initial) ? initial : 'today');
 </script>
 </body>
 </html>
