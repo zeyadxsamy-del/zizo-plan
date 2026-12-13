@@ -522,21 +522,38 @@ function writeState(s){
 }
 
 const DAYS = PLAN.days;
-const TODAY = (function(){
-  const now = new Date(); now.setHours(0,0,0,0);
-  for (let i = 0; i < DAYS.length; i++){
-    if (new Date(DAYS[i][2] + 'T00:00:00').getTime() === now.getTime()) return i;
+
+/* ---------- "today" is always the date in Cairo (Africa/Cairo), never the device's own clock zone ---------- */
+const CAIRO_TZ = 'Africa/Cairo';
+const pad2 = n => (n < 10 ? '0' : '') + n;
+function cairoParts(d){
+  const dt = d || new Date();
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: CAIRO_TZ, hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    }).formatToParts(dt);
+    const g = t => { const x = parts.find(v => v.type === t); return x ? x.value : ''; };
+    return { y: +g('year'), mo: +g('month'), d: +g('day'),
+             h: (+g('hour')) % 24, mi: +g('minute'), s: +g('second') };
+  } catch (e) {
+    return { y: dt.getFullYear(), mo: dt.getMonth() + 1, d: dt.getDate(),
+             h: dt.getHours(), mi: dt.getMinutes(), s: dt.getSeconds() };
   }
-  for (let i = 0; i < DAYS.length; i++){
-    if (new Date(DAYS[i][2] + 'T00:00:00').getTime() >= now.getTime()) return i;
-  }
+}
+function cairoISODate(d){ const p = cairoParts(d); return p.y + '-' + pad2(p.mo) + '-' + pad2(p.d); }
+function dayIndexForISO(iso){
+  for (let i = 0; i < DAYS.length; i++){ if (DAYS[i][2] === iso) return i; }
+  for (let i = 0; i < DAYS.length; i++){ if (DAYS[i][2] >= iso) return i; }
   return DAYS.length - 1;
-})();
+}
+let TODAY = dayIndexForISO(cairoISODate());
 
 let state = readState();
 if (!state.done) state.done = {};
-let dayIndex = (typeof state.day === 'number' && state.day >= 0 && state.day < DAYS.length)
-  ? state.day : TODAY;
+/* always open on today's date, not on the day that was last looked at */
+let dayIndex = TODAY;
 
 const keyOf = (di, ti) => 'd' + DAYS[di][0] + 't' + ti;
 const isDone = (di, ti) => !!state.done[keyOf(di, ti)];
@@ -1012,6 +1029,38 @@ document.body.dataset.view = 'today';
 const initial = (location.hash || '').replace('#', '');
 showView(['today','plan','progress'].includes(initial) ? initial : 'today');
 renderSide();
+
+/* ---------- roll over to the new day by itself at Cairo midnight ---------- */
+function msUntilCairoMidnight(){
+  const p = cairoParts();
+  const left = 86400 - (p.h * 3600 + p.mi * 60 + p.s);
+  return Math.max(1500, left * 1000 + 1000);
+}
+function redrawCurrentView(){
+  const view = document.body.dataset.view || 'today';
+  if (view === 'today') renderToday();
+  else if (view === 'plan'){ renderPlan(); renderSide(); }
+  else if (view === 'progress'){ renderProgress(); renderSide(); }
+  else renderSide();
+}
+let dayTimer = null;
+function armMidnightTimer(){
+  if (dayTimer) clearTimeout(dayTimer);
+  dayTimer = setTimeout(onDayTick, msUntilCairoMidnight());
+}
+function onDayTick(){
+  const idx = dayIndexForISO(cairoISODate());
+  if (idx !== TODAY){
+    TODAY = idx;
+    dayIndex = TODAY;
+    redrawCurrentView();
+  }
+  armMidnightTimer();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) onDayTick(); });
+window.addEventListener('focus', onDayTick);
+window.addEventListener('pageshow', onDayTick);
+armMidnightTimer();
 </script>
 </body>
 </html>
